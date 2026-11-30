@@ -1,4 +1,4 @@
-# [evaluate.py] 사람이 붙인 판정(O/P/X/A)으로 정밀도를 계산한다.
+# [evaluate.py] 사람이 붙인 판정(O/P/X/A)으로 정밀도를 계산.
 # 흐름: 탐지 결과 JSON + 판정 JSON 읽기 -> (포개짐 제거 끈 설정 / 켠 설정) 각각 집계 -> 표로 출력
 # 실행 예: python src\evaluate.py
 import json
@@ -9,13 +9,26 @@ from merge import iou, remove_nested
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 판정은 이 파일의 박스 번호에 묶여 있으므로, 파이프라인을 다시 돌려도 바뀌지 않게 고정해둔 사본을 쓴다
+#모델이 찾은 박스 (어디 위치에 어떤 확률로 어떤게 존재하는지)
 DETECTIONS = os.path.join(ROOT, "docs", "eval", "detections_labeled.json")
+
+# detections = {
+# "no1.jpg":   { ..., "detections": [박스1, 박스2, ...] },  <- 사진 이름이 키
+# 박스 번호에 따라 판정이 어떻고 , 거기에 무슨 메모가 붙었는지
+# detections["no1.jpg"]  <-  no1.jpg 사진의 결과 전체
+
 LABELS = os.path.join(ROOT, "docs", "eval", "precision_labels.json")
+
+# labels["no1.jpg"]  <- no1.jpg 사진의 판정들
 CONTROL_PHOTOS = {"web7.webp", "web8.webp"}  # 어지럽지 않은 작업실 (대조군)
 
 
+# 탐지결과를 판정에 붙임
 def load():
     # 탐지 결과에 판정(verdict)과 번호(id)를 붙여서 {사진: [탐지...]} 로 돌려준다
+
+    # detections 파일같은경우 처음부터 사진별 탐지결과가 나와있어서 전부 로드하지만
+    # labels 같은경우는 설명칸이 따로 있기에 라벨 칸만 따로 꺼낸것임
     with open(DETECTIONS, encoding="utf-8") as f:
         detections = json.load(f)
     with open(LABELS, encoding="utf-8") as f:

@@ -6,6 +6,8 @@ from PIL import Image   #사진 파일을 열고 다루는 도구(Pillow)
 from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 # transformers 는 모델 불러오기 도구 ,  (모델 본체)             (전후처리담당)
 
+# 카테고리 한줄로 새워서 모델 돌리고 나온결과를 상자로 표현함 그리고 main에서 걸린시간측정
+
 MODEL_ID = "IDEA-Research/grounding-dino-tiny"
 
 #전후처리담당은 무엇인가 processor는 무엇인가 모델말고 추가적으로 뭘 받은건지 , 
@@ -22,6 +24,9 @@ def load_model():
 
 def detect(image, categories, processor, model, box_threshold=0.3, text_threshold=0.25):
     # Grounding DINO는 카테고리를 "a. b. c." 처럼 마침표로 구분한 한 문장으로 받는다.
+
+    # b0x는 0.3점수보다 넘어야 사라지지않고
+    # 카테고리는 존재하던 박스와 맞다는 정도가 0.25는 넘겨야 해당박스에 그 카테고리가 살아남음
 
     # 뒤에 있는 임계값 2개는 무엇이고 왜 기본값이 0.3 , 0.25인가
     text = ". ".join(categories) + "."

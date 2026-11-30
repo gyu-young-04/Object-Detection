@@ -6,12 +6,12 @@
 #       merge_photos: 같은 방을 여러 각도로 찍은 사진들의 결과를 하나로 합친다(합집합)
 
 
-def box_area(box):
+def box_area(box):  # 단순히 박스의 넓이를 계산하는 함수
     # box는 [x1, y1, x2, y2]. 박스의 넓이
     return (box[2] - box[0]) * (box[3] - box[1])
 
 
-def intersection_area(a, b):
+def intersection_area(a, b): #a,b에는 박스정보가 저장되어있음
     # 두 박스가 겹치는 영역의 넓이 (안 겹치면 0)
     inter_x1 = max(a[0], b[0])
     inter_y1 = max(a[1], b[1])
@@ -20,7 +20,7 @@ def intersection_area(a, b):
     return max(0, inter_x2 - inter_x1) * max(0, inter_y2 - inter_y1)
 
 
-def iou(a, b):
+def iou(a, b): #겹치는정도를 비율로
     # 두 박스가 겹치는 정도를 0~1 사이로 돌려준다.
     # 겹침 비율 = 겹친 넓이 / 합친 넓이 (0이면 안 겹침, 1이면 완전히 같은 박스)
     inter = intersection_area(a, b)
@@ -34,7 +34,10 @@ def inside_ratio(inner, outer):
 
 
 def remove_duplicates(detections, iou_threshold=0.5):
+    # 중복된 박스 제거하는 함수
     # 점수가 높은 것부터 살펴보면서, 이미 남긴 같은 카테고리 박스와 많이 겹치면 중복으로 보고 버린다.
+
+    # 점수가 높은것부터 보는이유 - 상자를 남길지 말지 결정하기 편하기 때문
 
     # 남기기로 한 박스들을 담는 목록
     kept = []
@@ -73,12 +76,17 @@ def remove_nested(detections, contain_ratio=0.8):
 def remove_containers(detections, contain_ratio=0.8):
     # remove_nested의 반대 방향: 같은 카테고리에서 작은 박스를 품고 있는 "큰 박스"를 버리고 작은 박스를 남긴다.
     # 박스 하나를 물건 하나에 가깝게 보는 "개별 단위" 안내용이다. (2026-11-23 판정 306건: 정밀도는 거의 같고 맞는 박스를 더 많이 보존)
+
+    # 같은카테고리에 대해서 포함하는경우 큰걸 지운다
+
+    # 같은 카테고리에서, 더 작은 박스(other)의 80% 이상이 큰 박스(d) 안에 들어 있으면 큰 박스(d)를 지운다.
     kept = []
     for d in detections:
         container = False
         for other in detections:
             if other is d or other["category"] != d["category"]:
                 continue
+            # 카테고리를 2차원으로 돌면서 비교함 (같은 카테고리인 경우를 살펴봄)
             # other가 d보다 작고, other의 contain_ratio 이상이 d 안에 들어 있으면 d는 other를 품은 큰 박스
             if box_area(other["box"]) < box_area(d["box"]) and inside_ratio(other["box"], d["box"]) >= contain_ratio:
                 container = True
@@ -91,6 +99,10 @@ def remove_containers(detections, contain_ratio=0.8):
 def remove_conflicts(detections, iou_threshold=0.7):
     # 카테고리가 다른데 거의 같은 위치에 겹친 박스는, 같은 물건을 서로 다른 이름으로 부른 것으로 보고
     # 점수가 높은 쪽만 남긴다. (카테고리 우선순위로 정하는 것보다 점수로 정하는 쪽이 나았다: docs/devlog.md)
+
+
+    # 같은카테고리의 중복 겹침이 아닌 다른카테고리가 같은 물건을보고있는가를 보는거지 iou_threshold 가0.7 이라는건 같은 물건을 보는 정도로 저 값을 활용한다는거고  
+
     kept = []
     for d in sorted(detections, key=lambda d: d["score"], reverse=True):
         conflict = False

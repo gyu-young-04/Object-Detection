@@ -242,6 +242,8 @@ def main(categories, size, contain_ratio, conflict_iou, room_args):
 if __name__ == "__main__":
     # 터미널 옵션을 읽는다: 카테고리 목록(안 적으면 기본값), --size(해상도, 기본 400),
     # --no-contain / --no-conflict(박스 정리 끄기), --room(같은 방 사진 묶기, 여러 번 쓸 수 있음)
+    # argparse 를 활용해서 터미널 옵션을 만들수있다
+    # 입력한 글자를 읽어서 파이썬 변수로 바꿔 주는 표준 도구
     parser = argparse.ArgumentParser()
     parser.add_argument("categories", nargs="*", default=CORE_CATEGORIES)
     parser.add_argument("--size", type=int, default=400)
