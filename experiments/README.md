@@ -69,3 +69,7 @@
 - 내 방 재현율(눈으로 센 값, 12장): 옷 29%, 책 2%, 가방 0%, 병 64%, 상자 58% (ooms_recall.py, docs/eval/recall_rooms.json)
 - 재현율 개선(내 방 12장): `run_recall.py`(이름 21가지를 점수 0.15까지), `recall_analysis.py`(박스 수, 비교 이미지), `recall_eval.py`(영역 채점). 책 books@0.20 덮은 비율 2.5% -> 74%, 옷 jacket@0.20 맞는 박스 29 -> 54, 가방 handbag@0.25 12% -> 66%. 전체 표 `docs/eval/recall_improve_results.txt`
 - 재현율 개선의 웹 사진 확인(40장): `run_web_recall.py`, `web_recall_analysis.py`, `web_recall_save.py`(새 박스 197건 채점). 가방 handbag@0.30은 두 곳에서 재현율 상승(웹 53 -> 89%, 정밀도 71 -> 57%), 책은 점수 0.20으로 재현율 34 -> 64%, 옷 jacket은 일부만 일반화. 표 `docs/eval/web_recall_results.txt`
+- 양자화(int8 동적): `quantize_test.py`(fp32/int8 번갈아 실행), `quantize_eval.py`(영역 채점, 박스 일치도). 모델 689 -> 253MB, 질의당 3.10 -> 2.65초, 옷 정밀도 유지, 박스 82% 일치. `docs/eval/quantize_timing.json`
+- 다른 모델(OWLv2): `run_owlv2.py`, `owl_eval.py`. 내 방 12장에서 책 정밀도 22 -> 72~83%, 덮은 비율 비슷, 사진당 8초(질의 6개). 표 `docs/eval/owlv2_results.txt`
+- 해상도 대조: `run_dino_res.py`(DINO를 해상도 800으로), `owl_eval.py <결과파일>`. 해상도만 올려도 책 정밀도 19 -> 41%, OWLv2는 같은 해상도급에서 83%. 표 `docs/eval/dino800_results.txt`
+- OWLv2의 웹 사진 확인(40장): `run_owlv2.py web`, `web_owl_analysis.py`, `web_owl_save.py`(새 박스 117건 채점). 책 정밀도 67 -> 92%, 옷 39 -> 56~82%, 가방은 비슷. 표 `docs/eval/web_owl_results.txt`
