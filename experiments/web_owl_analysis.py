@@ -21,6 +21,7 @@ CONTROL = {"web7.webp", "web8.webp"}
 CATS = ["clothes", "book", "bag", "bottle", "shoes", "box"]
 KO = {"clothes": "옷", "book": "책", "bag": "가방", "bottle": "병", "shoes": "신발", "box": "상자"}
 MAX_SHEET = int(sys.argv[1]) if len(sys.argv) > 1 else 10 ** 6  # 채점할 새 박스 수 상한(넘으면 무작위 표본)
+MODE = sys.argv[2] if len(sys.argv) > 2 else "main"  # "main": 옷/책/가방, "rest": 병/신발/상자 (채점 모음과 저장 파일이 따로다)
 var = json.load(open(os.path.join(ROOT, "outputs", "detections_variants.json"), encoding="utf-8"))
 dino = json.load(open(os.path.join(ROOT, "outputs", "detections_web_recall.json"), encoding="utf-8"))
 owl = json.load(open(os.path.join(ROOT, "outputs", "detections_owlv2_web.json"), encoding="utf-8"))
@@ -38,7 +39,7 @@ for dj, lj in [("detections_labeled.json", "precision_labels.json"), ("detection
             continue
         for i, d in enumerate(r["detections"], 1):
             pool.append({"photo": name, "category": d["category"], "box": d["box"], "v": "OP" if lab[name][str(i)]["v"] in "OP" else lab[name][str(i)]["v"]})
-for fn in ("precision_labels_variants.json", "precision_labels_web_recall.json", "precision_labels_web_owl.json"):
+for fn in ("precision_labels_variants.json", "precision_labels_web_recall.json", "precision_labels_web_owl.json", "precision_labels_web_owl2.json"):
     path = os.path.join(E, fn)
     if os.path.exists(path):
         pool += [{"photo": x["photo"], "category": x["category"], "box": x["box"], "v": x["v"]} for x in json.load(open(path, encoding="utf-8"))["labels"]]
@@ -75,7 +76,8 @@ def wilson(k, n, z=1.96):
 
 
 def sys_boxes(photo, src, name, thr):
-    pool_ = [{"category": "q", "score": b["score"], "box": b["box"]} for b in SRC[src][photo]["q"][name] if b["score"] >= thr]
+    boxes = SRC[src][photo]["q"][name] if name in SRC[src][photo]["q"] else var[photo]["text"][name]["0.25"]  # DINO 기본 카테고리는 변형 시험 결과(점수 0.30 이상)에서 가져온다
+    pool_ = [{"category": "q", "score": b["score"], "box": b["box"]} for b in boxes if b["score"] >= thr]
     return sorted(remove_duplicates(sorted(pool_, key=lambda d: -d["score"])), key=lambda d: -d["score"])
 
 
@@ -102,6 +104,12 @@ SYSTEMS = {
     "book": [("DINO book@0.30 (기본)", "dino", "book", 0.30), ("OWL book@0.30", "owl", "book", 0.30)],
     "bag": [("DINO bag@0.30 (기본)", "dino", "bag", 0.30), ("DINO handbag@0.30", "dino", "handbag", 0.30), ("OWL bag@0.30", "owl", "bag", 0.30), ("OWL handbag@0.20", "owl", "handbag", 0.20)],
 }
+if MODE == "rest":
+    SYSTEMS = {
+        "bottle": [("DINO bottle@0.30 (기본)", "dino", "bottle", 0.30), ("OWL bottle@0.30", "owl", "bottle", 0.30), ("OWL bottle@0.20", "owl", "bottle", 0.20)],
+        "shoes": [("DINO shoes@0.30 (기본)", "dino", "shoes", 0.30), ("OWL shoes@0.30", "owl", "shoes", 0.30), ("OWL shoes@0.20", "owl", "shoes", 0.20)],
+        "box": [("DINO box@0.30 (기본)", "dino", "box", 0.30), ("OWL box@0.30", "owl", "box", 0.30), ("OWL box@0.20", "owl", "box", 0.20)],
+    }
 unlabeled = []
 for cat, systems in SYSTEMS.items():
     print(f"\n--- {KO[cat]}")
@@ -138,7 +146,7 @@ if uniq:
     uniq.sort(key=lambda d: (d["category"], d["photo"], d["box"][1]))
     for i, d in enumerate(uniq, 1):
         d["id"] = i
-    out_dir = os.path.join(ROOT, "outputs", "web_owl_review")
+    out_dir = os.path.join(ROOT, "outputs", "web_owl_review" + ("" if MODE == "main" else "2"))
     os.makedirs(out_dir, exist_ok=True)
     for f in os.listdir(out_dir):
         os.remove(os.path.join(out_dir, f))
@@ -166,4 +174,6 @@ if uniq:
             dr.rectangle([ox, oy, ox + CW - 1, oy + CH - 1], outline=(180, 180, 180))
         sheet.save(os.path.join(out_dir, f"sheet_{s // per + 1}.jpg"), quality=88)
     print(f"모음 이미지 {(len(uniq) + per - 1) // per}장: {out_dir}")
+
+
 

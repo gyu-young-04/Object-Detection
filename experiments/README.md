@@ -73,3 +73,4 @@
 - 다른 모델(OWLv2): `run_owlv2.py`, `owl_eval.py`. 내 방 12장에서 책 정밀도 22 -> 72~83%, 덮은 비율 비슷, 사진당 8초(질의 6개). 표 `docs/eval/owlv2_results.txt`
 - 해상도 대조: `run_dino_res.py`(DINO를 해상도 800으로), `owl_eval.py <결과파일>`. 해상도만 올려도 책 정밀도 19 -> 41%, OWLv2는 같은 해상도급에서 83%. 표 `docs/eval/dino800_results.txt`
 - OWLv2의 웹 사진 확인(40장): `run_owlv2.py web`, `web_owl_analysis.py`, `web_owl_save.py`(새 박스 117건 채점). 책 정밀도 67 -> 92%, 옷 39 -> 56~82%, 가방은 비슷. 표 `docs/eval/web_owl_results.txt`
+- 더 찾기: `src/detect_owl.py`, `src/findmore.py`(OWLv2로 기본 결과에 없는 박스를 찾아 `outputs/findmore_results.json`), 화면 체크 칸(`web/index.html`, `app.py`의 `?more=1`). 병/신발/상자의 웹 확인은 `web_owl_analysis.py 100000 rest`, `web_owl_save2.py`. OWLv2 양자화는 `quantize_owl.py`(점수가 쪼그라들어 재현율 감소)
