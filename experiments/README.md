@@ -66,3 +66,6 @@
 - 설정별 기여도: 점수 기준이 정밀도를 좌우하고 미끼는 +1.8%p, 큰 박스 제거는 0과 구별 안 됨. 채점자 카파 0.84(애매 제외)
 - 카테고리 이름: 구체적 이름은 정밀도 소폭 상승·재현율 손실, text_threshold는 결과에 영향 없음
 - 카테고리별 점수 기준은 내 방 사진 검증에서 지지되지 않았다(room2 -21.1%p). 내 방 0.30 정밀도는 55.8%.
+- 내 방 재현율(눈으로 센 값, 12장): 옷 29%, 책 2%, 가방 0%, 병 64%, 상자 58% (ooms_recall.py, docs/eval/recall_rooms.json)
+- 재현율 개선(내 방 12장): `run_recall.py`(이름 21가지를 점수 0.15까지), `recall_analysis.py`(박스 수, 비교 이미지), `recall_eval.py`(영역 채점). 책 books@0.20 덮은 비율 2.5% -> 74%, 옷 jacket@0.20 맞는 박스 29 -> 54, 가방 handbag@0.25 12% -> 66%. 전체 표 `docs/eval/recall_improve_results.txt`
+- 재현율 개선의 웹 사진 확인(40장): `run_web_recall.py`, `web_recall_analysis.py`, `web_recall_save.py`(새 박스 197건 채점). 가방 handbag@0.30은 두 곳에서 재현율 상승(웹 53 -> 89%, 정밀도 71 -> 57%), 책은 점수 0.20으로 재현율 34 -> 64%, 옷 jacket은 일부만 일반화. 표 `docs/eval/web_recall_results.txt`

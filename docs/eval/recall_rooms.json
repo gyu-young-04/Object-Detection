@@ -1,0 +1,26 @@
+{
+  "note": "내 방 사진 12장(정렬한 35장 중 3장마다 1장)에서 Claude가 눈으로 센 물건 수. n=사진에 보이는 물건 수, d=기본 설정(점수 0.30) 박스가 그 카테고리의 물건으로 맞게 덮은 수. 채점자 1명(Claude), 박스 하나는 물건 하나와만 짝지음(무더기를 한 박스가 덮으면 1개로 침). 책장 책은 한 권씩, 옷 무더기는 겹쳐 보이는 옷 단위로 센 대략값이라 +-20% 오차를 보아야 함. 재현 이미지는 experiments/rooms_recall.py.",
+  "photos": ["room1_01", "room1_04", "room1_07", "room1_10", "room1_13", "room2_01", "room2_04", "room2_07", "room2_10", "room2_13", "room2_16", "room2_19"],
+  "per_photo": {
+    "room1_01": {"clothes": [5, 3]},
+    "room1_04": {"book": [35, 0], "box": [3, 2]},
+    "room1_07": {"clothes": [7, 3], "bag": [1, 0], "box": [1, 0]},
+    "room1_10": {"book": [58, 0], "bag": [1, 0], "bottle": [5, 1], "box": [4, 3]},
+    "room1_13": {"clothes": [9, 5], "bag": [2, 0]},
+    "room2_01": {"clothes": [6, 1], "bottle": [2, 2]},
+    "room2_04": {"clothes": [1, 1], "bottle": [2, 1]},
+    "room2_07": {"clothes": [21, 5], "bag": [2, 0], "box": [4, 3]},
+    "room2_10": {"clothes": [14, 5], "bag": [3, 0], "box": [2, 1]},
+    "room2_13": {"bottle": [2, 2]},
+    "room2_16": {"clothes": [15, 0], "book": [2, 2], "bag": [3, 0], "bottle": [3, 3], "box": [3, 0]},
+    "room2_19": {"clothes": [13, 3], "box": [2, 2]}
+  },
+  "totals": {
+    "clothes": {"n": 91, "d": 26, "recall": 0.29},
+    "book": {"n": 95, "d": 2, "recall": 0.02},
+    "bag": {"n": 12, "d": 0, "recall": 0.0},
+    "bottle": {"n": 14, "d": 9, "recall": 0.64},
+    "box": {"n": 19, "d": 11, "recall": 0.58},
+    "shoes": {"n": 0, "d": 0, "recall": null}
+  }
+}

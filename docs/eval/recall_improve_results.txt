@@ -1,0 +1,138 @@
+﻿
+[book] 열: 맞는 박스 / 틀린 박스 / 박스 정밀도 / 영역 덮은 비율(재현율)
+book@0.3                                                                 2 /   7  정밀도  22.2%  재현율   2.5%
+books@0.3                                                                4 /  18  정밀도  18.2%  재현율  17.9%
+notebook@0.3                                                             1 /   8  정밀도  11.1%  재현율   2.1%
+textbook@0.3                                                             1 /  20  정밀도   4.8%  재현율   2.1%
+book+notebook+textbook@0.3                                               1 /  13  정밀도   7.1%  재현율   2.0%
+book&books@0.3                                                           4 /  18  정밀도  18.2%  재현율  17.9%
+books&notebook@0.3                                                       4 /  19  정밀도  17.4%  재현율  17.9%
+book&books&notebook&textbook@0.3                                         4 /  25  정밀도  13.8%  재현율  17.9%
+book@0.25                                                                3 /  14  정밀도  17.6%  재현율   6.3%
+books@0.25                                                               6 /  26  정밀도  18.8%  재현율  36.6%
+notebook@0.25                                                            3 /  13  정밀도  18.8%  재현율   6.3%
+textbook@0.25                                                            1 /  29  정밀도   3.3%  재현율   2.1%
+book+notebook+textbook@0.25                                              2 /  23  정밀도   8.0%  재현율   2.5%
+book&books@0.25                                                          6 /  27  정밀도  18.2%  재현율  36.6%
+books&notebook@0.25                                                      6 /  26  정밀도  18.8%  재현율  36.6%
+book&books&notebook&textbook@0.25                                        6 /  35  정밀도  14.6%  재현율  36.6%
+book@0.2                                                                 5 /  21  정밀도  19.2%  재현율  14.5%
+books@0.2                                                               11 /  40  정밀도  21.6%  재현율  73.6%
+notebook@0.2                                                             6 /  19  정밀도  24.0%  재현율  16.2%
+textbook@0.2                                                             3 /  36  정밀도   7.7%  재현율   6.5%
+book+notebook+textbook@0.2                                               3 /  26  정밀도  10.3%  재현율   6.4%
+book&books@0.2                                                          11 /  41  정밀도  21.2%  재현율  73.6%
+books&notebook@0.2                                                      12 /  43  정밀도  21.8%  재현율  75.3%
+book&books&notebook&textbook@0.2                                        12 /  53  정밀도  18.5%  재현율  75.3%
+book@0.15                                                               16 /  42  정밀도  27.6%  재현율  35.4%
+books@0.15                                                              23 /  73  정밀도  24.0%  재현율  73.0%
+notebook@0.15                                                           13 /  37  정밀도  26.0%  재현율  32.6%
+textbook@0.15                                                            7 /  55  정밀도  11.3%  재현율  19.4%
+book+notebook+textbook@0.15                                             11 /  46  정밀도  19.3%  재현율  27.2%
+book&books@0.15                                                         23 /  76  정밀도  23.2%  재현율  73.0%
+books&notebook@0.15                                                     23 /  77  정밀도  23.0%  재현율  72.9%
+book&books&notebook&textbook@0.15                                       23 /  82  정밀도  21.9%  재현율  72.9%
+
+[clothes] 열: 맞는 박스 / 틀린 박스 / 박스 정밀도 / 영역 덮은 비율(재현율)
+clothes@0.3                                                             29 /   8  정밀도  78.4%  재현율  68.9%
+jacket@0.3                                                              22 /   5  정밀도  81.5%  재현율  52.8%
+shirt@0.3                                                                5 /   2  정밀도  71.4%  재현율  14.9%
+pants@0.3                                                                4 /   0  정밀도 100.0%  재현율  11.8%
+hoodie@0.3                                                              16 /   6  정밀도  72.7%  재현율  51.6%
+coat@0.3                                                                19 /   4  정밀도  82.6%  재현율  53.6%
+clothing@0.3                                                            31 /  10  정밀도  75.6%  재현율  71.3%
+sweater@0.3                                                             30 /   7  정밀도  81.1%  재현율  52.7%
+jeans@0.3                                                                1 /   1  정밀도  50.0%  재현율   3.9%
+jacket+shirt+pants+hoodie@0.3                                           19 /   5  정밀도  79.2%  재현율  46.0%
+clothes&clothing@0.3                                                    31 /  10  정밀도  75.6%  재현율  71.2%
+jacket&coat@0.3                                                         23 /   5  정밀도  82.1%  재현율  53.4%
+jacket&shirt&pants&hoodie@0.3                                           24 /   7  정밀도  77.4%  재현율  53.2%
+jacket&coat&shirt&pants&hoodie&sweater&jeans@0.3                        31 /   8  정밀도  79.5%  재현율  57.0%
+clothes&jacket&shirt&pants&hoodie@0.3                                   31 /  10  정밀도  75.6%  재현율  58.0%
+clothes&clothing&jacket&coat&shirt&pants&hoodie&sweater&jeans@0.3       35 /  11  정밀도  76.1%  재현율  60.0%
+clothes@0.25                                                            45 /  12  정밀도  78.9%  재현율  67.7%
+jacket@0.25                                                             36 /   7  정밀도  83.7%  재현율  61.8%
+shirt@0.25                                                              18 /   5  정밀도  78.3%  재현율  33.2%
+pants@0.25                                                              12 /   2  정밀도  85.7%  재현율  31.8%
+hoodie@0.25                                                             25 /   8  정밀도  75.8%  재현율  51.8%
+coat@0.25                                                               30 /   7  정밀도  81.1%  재현율  59.7%
+clothing@0.25                                                           46 /  12  정밀도  79.3%  재현율  71.8%
+sweater@0.25                                                            42 /   7  정밀도  85.7%  재현율  59.7%
+jeans@0.25                                                               7 /   2  정밀도  77.8%  재현율  13.6%
+jacket+shirt+pants+hoodie@0.25                                          30 /   8  정밀도  78.9%  재현율  55.9%
+clothes&clothing@0.25                                                   46 /  13  정밀도  78.0%  재현율  68.6%
+jacket&coat@0.25                                                        36 /   7  정밀도  83.7%  재현율  61.8%
+jacket&shirt&pants&hoodie@0.25                                          38 /  10  정밀도  79.2%  재현율  62.8%
+jacket&coat&shirt&pants&hoodie&sweater&jeans@0.25                       43 /  10  정밀도  81.1%  재현율  57.2%
+clothes&jacket&shirt&pants&hoodie@0.25                                  48 /  14  정밀도  77.4%  재현율  64.5%
+clothes&clothing&jacket&coat&shirt&pants&hoodie&sweater&jeans@0.25      50 /  14  정밀도  78.1%  재현율  62.5%
+clothes@0.2                                                             64 /  23  정밀도  73.6%  재현율  69.5%
+jacket@0.2                                                              54 /   8  정밀도  87.1%  재현율  66.4%
+shirt@0.2                                                               40 /   9  정밀도  81.6%  재현율  54.6%
+pants@0.2                                                               25 /   7  정밀도  78.1%  재현율  44.1%
+hoodie@0.2                                                              36 /   8  정밀도  81.8%  재현율  56.6%
+coat@0.2                                                                46 /   9  정밀도  83.6%  재현율  67.7%
+clothing@0.2                                                            63 /  19  정밀도  76.8%  재현율  70.6%
+sweater@0.2                                                             62 /  13  정밀도  82.7%  재현율  66.3%
+jeans@0.2                                                               18 /   6  정밀도  75.0%  재현율  35.5%
+jacket+shirt+pants+hoodie@0.2                                           44 /  12  정밀도  78.6%  재현율  59.7%
+clothes&clothing@0.2                                                    64 /  23  정밀도  73.6%  재현율  70.1%
+jacket&coat@0.2                                                         54 /   9  정밀도  85.7%  재현율  66.4%
+jacket&shirt&pants&hoodie@0.2                                           57 /  16  정밀도  78.1%  재현율  63.5%
+jacket&coat&shirt&pants&hoodie&sweater&jeans@0.2                        66 /  19  정밀도  77.6%  재현율  66.3%
+clothes&jacket&shirt&pants&hoodie@0.2                                   69 /  27  정밀도  71.9%  재현율  68.7%
+clothes&clothing&jacket&coat&shirt&pants&hoodie&sweater&jeans@0.2       73 /  28  정밀도  72.3%  재현율  70.0%
+clothes@0.15                                                            83 /  41  정밀도  66.9%  재현율  75.5%
+jacket@0.15                                                             70 /  16  정밀도  81.4%  재현율  70.8%
+shirt@0.15                                                              64 /  22  정밀도  74.4%  재현율  62.2%
+pants@0.15                                                              59 /  15  정밀도  79.7%  재현율  57.5%
+hoodie@0.15                                                             49 /  19  정밀도  72.1%  재현율  66.1%
+coat@0.15                                                               63 /  19  정밀도  76.8%  재현율  70.9%
+clothing@0.15                                                           83 /  36  정밀도  69.7%  재현율  73.2%
+sweater@0.15                                                            84 /  26  정밀도  76.4%  재현율  74.9%
+jeans@0.15                                                              50 /  13  정밀도  79.4%  재현율  56.1%
+jacket+shirt+pants+hoodie@0.15                                          74 /  26  정밀도  74.0%  재현율  65.5%
+clothes&clothing@0.15                                                   85 /  41  정밀도  67.5%  재현율  76.9%
+jacket&coat@0.15                                                        70 /  21  정밀도  76.9%  재현율  70.8%
+jacket&shirt&pants&hoodie@0.15                                          84 /  31  정밀도  73.0%  재현율  73.2%
+jacket&coat&shirt&pants&hoodie&sweater&jeans@0.15                       92 /  35  정밀도  72.4%  재현율  76.5%
+clothes&jacket&shirt&pants&hoodie@0.15                                  93 /  42  정밀도  68.9%  재현율  77.6%
+clothes&clothing&jacket&coat&shirt&pants&hoodie&sweater&jeans@0.15      97 /  43  정밀도  69.3%  재현율  77.1%
+
+[bag] 열: 맞는 박스 / 틀린 박스 / 박스 정밀도 / 영역 덮은 비율(재현율)
+bag@0.3                                                                  1 /   3  정밀도  25.0%  재현율  12.0%
+handbag@0.3                                                              5 /  12  정밀도  29.4%  재현율  40.9%
+tote bag@0.3                                                             4 /  11  정밀도  26.7%  재현율  41.4%
+backpack@0.3                                                             2 /   6  정밀도  25.0%  재현율  17.0%
+purse@0.3                                                                0 /   0  정밀도   nan%  재현율   0.0%
+bag+handbag+backpack@0.3                                                 5 /  12  정밀도  29.4%  재현율  46.3%
+bag&handbag@0.3                                                          5 /  12  정밀도  29.4%  재현율  40.9%
+bag&handbag&backpack@0.3                                                 5 /  14  정밀도  26.3%  재현율  40.9%
+bag&handbag&tote bag&backpack&purse@0.3                                  5 /  17  정밀도  22.7%  재현율  41.4%
+bag@0.25                                                                 5 /   9  정밀도  35.7%  재현율  51.0%
+handbag@0.25                                                             9 /  32  정밀도  22.0%  재현율  65.9%
+tote bag@0.25                                                            4 /  19  정밀도  17.4%  재현율  41.4%
+backpack@0.25                                                            3 /  13  정밀도  18.8%  재현율  34.9%
+purse@0.25                                                               1 /   0  정밀도 100.0%  재현율  10.2%
+bag+handbag+backpack@0.25                                                8 /  30  정밀도  21.1%  재현율  55.5%
+bag&handbag@0.25                                                         9 /  33  정밀도  21.4%  재현율  65.9%
+bag&handbag&backpack@0.25                                                9 /  37  정밀도  19.6%  재현율  65.9%
+bag&handbag&tote bag&backpack&purse@0.25                                 9 /  41  정밀도  18.0%  재현율  66.3%
+bag@0.2                                                                  5 /  20  정밀도  20.0%  재현율  43.7%
+handbag@0.2                                                             10 /  53  정밀도  15.9%  재현율  67.4%
+tote bag@0.2                                                             7 /  26  정밀도  21.2%  재현율  64.6%
+backpack@0.2                                                             4 /  25  정밀도  13.8%  재현율  40.7%
+purse@0.2                                                                1 /   0  정밀도 100.0%  재현율  10.2%
+bag+handbag+backpack@0.2                                                11 /  57  정밀도  16.2%  재현율  69.4%
+bag&handbag@0.2                                                         10 /  54  정밀도  15.6%  재현율  67.4%
+bag&handbag&backpack@0.2                                                10 /  58  정밀도  14.7%  재현율  67.4%
+bag&handbag&tote bag&backpack&purse@0.2                                 10 /  63  정밀도  13.7%  재현율  67.9%
+bag@0.15                                                                 8 /  52  정밀도  13.3%  재현율  58.6%
+handbag@0.15                                                            10 /  98  정밀도   9.3%  재현율  64.9%
+tote bag@0.15                                                            9 /  50  정밀도  15.3%  재현율  69.6%
+backpack@0.15                                                            5 /  46  정밀도   9.8%  재현율  51.8%
+purse@0.15                                                               2 /   2  정밀도  50.0%  재현율  12.9%
+bag+handbag+backpack@0.15                                               11 /  99  정밀도  10.0%  재현율  66.9%
+bag&handbag@0.15                                                        10 / 101  정밀도   9.0%  재현율  64.9%
+bag&handbag&backpack@0.15                                               10 / 103  정밀도   8.8%  재현율  64.9%
+bag&handbag&tote bag&backpack&purse@0.15                                11 / 109  정밀도   9.2%  재현율  68.1%
