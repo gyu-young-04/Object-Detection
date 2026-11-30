@@ -41,6 +41,7 @@ RESULTS_PATHS = [
     os.path.join(ROOT, "outputs", "detections_set2_400_nocontain.json"),  # 신발·책·가방 보강 사진 12장
 ]
 #지금은 인터넷 사진 32장에 대한 결과가 보임
+FINDMORE_PATH = os.path.join(ROOT, "outputs", "findmore_results.json")  # "더 찾기" 결과 (python src\findmore.py 가 만든다)
 
 app = Flask(__name__)  # 서버 본체
 
@@ -56,13 +57,25 @@ def home():
 @app.route("/api/results")  #화면을 열면 index.html이 실행되는데 그 과정에서 요청된 api
 def results():
     # 저장된 탐지 결과(JSON 파일들)를 읽어 하나로 합치고, 작은 박스를 품은 큰 박스를 걷어낸 뒤(개별 단위) 돌려준다
+    # ?more=1 이면 "더 찾기"(findmore.py가 만든 파일)의 박스를 뒤에 덧붙인다. 덧붙인 박스에는 "extra": True가 있다
     data = {}
     for path in RESULTS_PATHS:
         with open(path, encoding="utf-8") as f:
             data.update(json.load(f))
     for r in data.values():
         r["detections"] = remove_containers(r["detections"])
+    if request.args.get("more") and os.path.exists(FINDMORE_PATH):
+        with open(FINDMORE_PATH, encoding="utf-8") as f:
+            for name, r in json.load(f).items():
+                if name in data:
+                    data[name]["detections"] += r["detections"]
     return jsonify(data)
+
+
+@app.route("/api/findmore")
+def findmore_available():
+    # "더 찾기" 결과 파일이 있는지 알려 준다 (화면이 체크 칸을 보여줄지 정하는 데 쓴다)
+    return jsonify({"available": os.path.exists(FINDMORE_PATH)})
 
 
 #사진이름으로 해당 사진을 브라우저에게 보내는 api
@@ -83,7 +96,7 @@ def feedback_add():
     # 브라우저가 보낸 판정 하나를 store.py의 함수로 저장한다
     data = request.get_json()
     try:
-        add_feedback(data["photo"], data["category"], data["score"], data["box"], data["verdict"])
+        add_feedback(data["photo"], data["category"], data["score"], data["box"], data["verdict"], source=data.get("source"))
     except (KeyError, ValueError) as e:
         # 보낸 값이 빠졌거나(KeyError) 판정 값이 이상하면(ValueError) 400(잘못된 요청)으로 알려준다
         return jsonify({"ok": False, "error": str(e)}), 400

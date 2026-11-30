@@ -27,6 +27,7 @@
   .box { position: absolute; border: 2px solid var(--c); cursor: pointer; }
   .box:hover { background: rgba(255, 255, 255, .18); }
   .box.selected { outline: 3px solid #fff; box-shadow: 0 0 0 2px #000; }
+  .box.extra { border-style: dashed; }  /* "더 찾기"로 더해진 박스는 점선 */
   .box.v-O { background: rgba(42, 157, 111, .30); }
   .box.v-P { background: rgba(58, 134, 255, .30); }
   .box.v-U { background: rgba(140, 140, 140, .35); }
@@ -46,6 +47,7 @@
       <button onclick="showPhoto(idx - 1)">◀ 이전</button>
       <button onclick="showPhoto(idx + 1)">다음 ▶</button>
       <span id="pos" class="muted"></span>
+      <label id="moreWrap" class="muted" hidden><input type="checkbox" id="more" onchange="toggleMore()"> 더 찾기 (느리고 틀린 박스도 늘어요 · 점선)</label>
     </div>
     <div class="wrap">
       <img id="img" alt="방 사진">
@@ -91,16 +93,26 @@ const keyOf = (photo, box) => photo + "|" + box.join(",");
 
 async function init() {
   // 탐지 결과와 이미 저장된 판정을 서버에서 받아 온다 (GET 요청 두 개를 동시에)
-  const [r, f] = await Promise.all([
+  const [r, f, fm] = await Promise.all([
     fetch("/api/results").then((x) => x.json()),
     fetch("/api/feedback").then((x) => x.json()),
+    fetch("/api/findmore").then((x) => x.json()),
   ]);
   results = r;
   names = Object.keys(r);
   f.forEach((x) => { judged[keyOf(x.photo, x.box)] = x.verdict; });
   names.forEach((n) => r[n].detections.forEach((d) => { catKo[d.category] = d.label_ko; }));
+  $("moreWrap").hidden = !fm.available;  // "더 찾기" 결과 파일이 있을 때만 체크 칸을 보여준다
   showPhoto(0);
   loadStats();
+}
+
+async function toggleMore() {
+  // "더 찾기"를 켜면 서버에서 ?more=1 로 받아 점선 박스가 더해진 결과로 바꾸고, 끄면 기본 결과로 돌아간다
+  const keep = idx;
+  results = await (await fetch("/api/results" + ($("more").checked ? "?more=1" : ""))).json();
+  names.forEach((n) => results[n].detections.forEach((d) => { catKo[d.category] = d.label_ko; }));
+  showPhoto(keep);
 }
 
 function showPhoto(i) {
@@ -126,7 +138,7 @@ function drawBoxes() {
   dets.forEach((d, i) => {
     const [x1, y1, x2, y2] = d.box;
     const el = document.createElement("div");
-    el.className = "box";
+    el.className = "box" + (d.extra ? " extra" : "");
     el.id = "box" + i;
     // 좌표를 사진 크기에 대한 %로 바꿔서, 화면 크기가 달라져도 위치가 맞게 한다
     el.style.cssText = `left:${x1 / W * 100}%;top:${y1 / H * 100}%;width:${(x2 - x1) / W * 100}%;height:${(y2 - y1) / H * 100}%;--c:${DEST_COLOR[d.destination] || "#6e6e6e"}`;
@@ -178,7 +190,7 @@ async function judge(verdict) {
   const res = await fetch("/api/feedback", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({photo: name, category: d.category, score: d.score, box: d.box, verdict}),
+    body: JSON.stringify({photo: name, category: d.category, score: d.score, box: d.box, verdict, source: d.extra ? "owlv2" : undefined}),
   });
   const out = await res.json();
   if (!out.ok) { alert("저장 실패: " + out.error); return; }

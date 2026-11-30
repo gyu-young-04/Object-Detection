@@ -28,7 +28,7 @@ def load_feedback(path=FEEDBACK_PATH):
         return json.load(f)              # ← 파일 내용을 읽어서 Python 목록으로 바꿔 돌려준다
 
 
-def add_feedback(photo, category, score, box, verdict, path=FEEDBACK_PATH):
+def add_feedback(photo, category, score, box, verdict, path=FEEDBACK_PATH, source=None):
     # 판정 하나를 기존 목록 뒤에 추가해서 파일에 저장한다.
     # 한 건의 모양: {"photo": "a.jpg", "category": "shoes", "score": 0.52, "box": [x1, y1, x2, y2], "verdict": "O"}
     #   box는 탐지 결과의 "box"와 같은 [왼쪽 위 x, 왼쪽 위 y, 오른쪽 아래 x, 오른쪽 아래 y]. 나중에 같은 박스를 위치로 다시 찾는 데 쓴다.
@@ -39,7 +39,10 @@ def add_feedback(photo, category, score, box, verdict, path=FEEDBACK_PATH):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     # 지금까지의 목록을 읽고, 새 판정을 뒤에 붙인 뒤, 전체를 다시 파일에 쓴다
     records = load_feedback(path)
-    records.append({"photo": photo, "category": category, "score": score, "box": box, "verdict": verdict})
+    record = {"photo": photo, "category": category, "score": score, "box": box, "verdict": verdict}
+    if source:  # 박스를 낸 모델이 기본(Grounding DINO)이 아니면 적어 둔다 (예: "더 찾기"의 "owlv2"). 없으면 기본 모델
+        record["source"] = source
+    records.append(record)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)
 
