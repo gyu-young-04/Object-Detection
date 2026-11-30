@@ -1,0 +1,725 @@
+{
+ "note": "E2 조각내기로 새로 생긴 박스 중 무작위 60건(전체 157건) 채점. Claude 채점, 사용자 검수 전.",
+ "labels": {
+  "1": {
+   "v": "OP",
+   "photo": "pexels_8782144.jpeg",
+   "category": "bag",
+   "score": 0.3,
+   "box": [
+    591.7,
+    1602.2,
+    844.4,
+    1916.4
+   ]
+  },
+  "2": {
+   "v": "OP",
+   "photo": "unsplash_bSoV4nbrkzA.jpg",
+   "category": "bag",
+   "score": 0.383,
+   "box": [
+    270.9,
+    558.5,
+    436.0,
+    705.3
+   ]
+  },
+  "3": {
+   "v": "OP",
+   "photo": "unsplash_e30JVKSKxnU.jpg",
+   "category": "bag",
+   "score": 0.408,
+   "box": [
+    671.9,
+    846.6,
+    755.3,
+    895.9
+   ]
+  },
+  "4": {
+   "v": "OP",
+   "photo": "web1.webp",
+   "category": "bag",
+   "score": 0.477,
+   "box": [
+    0.1,
+    285.4,
+    122.6,
+    438.8
+   ]
+  },
+  "5": {
+   "v": "OP",
+   "photo": "no1.jpg",
+   "category": "book",
+   "score": 0.38,
+   "box": [
+    171.5,
+    338.9,
+    234.9,
+    404.1
+   ]
+  },
+  "6": {
+   "v": "X",
+   "photo": "pexels_10557077.jpeg",
+   "category": "book",
+   "score": 0.322,
+   "box": [
+    61.1,
+    1944.2,
+    395.8,
+    2112.0
+   ]
+  },
+  "7": {
+   "v": "A",
+   "photo": "pexels_17916550.jpeg",
+   "category": "book",
+   "score": 0.347,
+   "box": [
+    845.8,
+    1968.6,
+    1246.1,
+    2062.4
+   ]
+  },
+  "8": {
+   "v": "A",
+   "photo": "pexels_7034092.jpeg",
+   "category": "book",
+   "score": 0.339,
+   "box": [
+    837.2,
+    456.5,
+    1587.5,
+    575.5
+   ]
+  },
+  "9": {
+   "v": "A",
+   "photo": "unsplash_e30JVKSKxnU.jpg",
+   "category": "book",
+   "score": 0.343,
+   "box": [
+    407.9,
+    825.2,
+    559.2,
+    900.6
+   ]
+  },
+  "10": {
+   "v": "X",
+   "photo": "unsplash_e30JVKSKxnU.jpg",
+   "category": "book",
+   "score": 0.341,
+   "box": [
+    604.8,
+    872.4,
+    665.5,
+    924.8
+   ]
+  },
+  "11": {
+   "v": "X",
+   "photo": "web4.png",
+   "category": "book",
+   "score": 0.382,
+   "box": [
+    138.1,
+    336.2,
+    179.5,
+    372.1
+   ]
+  },
+  "12": {
+   "v": "OP",
+   "photo": "no1.jpg",
+   "category": "bottle",
+   "score": 0.305,
+   "box": [
+    369.7,
+    595.2,
+    398.8,
+    657.3
+   ]
+  },
+  "13": {
+   "v": "OP",
+   "photo": "no1.jpg",
+   "category": "bottle",
+   "score": 0.326,
+   "box": [
+    315.6,
+    739.1,
+    335.5,
+    800.4
+   ]
+  },
+  "14": {
+   "v": "X",
+   "photo": "pexels_32116008.jpeg",
+   "category": "bottle",
+   "score": 0.31,
+   "box": [
+    834.5,
+    963.2,
+    933.6,
+    1183.9
+   ]
+  },
+  "15": {
+   "v": "X",
+   "photo": "pexels_32116008.jpeg",
+   "category": "bottle",
+   "score": 0.342,
+   "box": [
+    0.2,
+    1062.8,
+    64.7,
+    1201.0
+   ]
+  },
+  "16": {
+   "v": "X",
+   "photo": "unsplash_nzYc3Mcbh2E.jpg",
+   "category": "bottle",
+   "score": 0.359,
+   "box": [
+    711.1,
+    834.2,
+    773.5,
+    884.7
+   ]
+  },
+  "17": {
+   "v": "A",
+   "photo": "web1.webp",
+   "category": "bottle",
+   "score": 0.303,
+   "box": [
+    466.0,
+    415.3,
+    493.2,
+    482.3
+   ]
+  },
+  "18": {
+   "v": "A",
+   "photo": "web2.webp",
+   "category": "bottle",
+   "score": 0.332,
+   "box": [
+    557.5,
+    463.5,
+    572.9,
+    500.1
+   ]
+  },
+  "19": {
+   "v": "X",
+   "photo": "web3.png",
+   "category": "bottle",
+   "score": 0.331,
+   "box": [
+    399.8,
+    80.6,
+    414.3,
+    109.2
+   ]
+  },
+  "20": {
+   "v": "OP",
+   "photo": "web3.png",
+   "category": "bottle",
+   "score": 0.349,
+   "box": [
+    177.5,
+    378.2,
+    223.8,
+    439.1
+   ]
+  },
+  "21": {
+   "v": "OP",
+   "photo": "web4.png",
+   "category": "bottle",
+   "score": 0.366,
+   "box": [
+    385.7,
+    397.5,
+    401.8,
+    423.3
+   ]
+  },
+  "22": {
+   "v": "X",
+   "photo": "web4.png",
+   "category": "bottle",
+   "score": 0.392,
+   "box": [
+    332.5,
+    411.3,
+    420.7,
+    455.1
+   ]
+  },
+  "23": {
+   "v": "X",
+   "photo": "web5.webp",
+   "category": "bottle",
+   "score": 0.346,
+   "box": [
+    152.6,
+    370.4,
+    181.5,
+    396.1
+   ]
+  },
+  "24": {
+   "v": "X",
+   "photo": "web9.png",
+   "category": "bottle",
+   "score": 0.304,
+   "box": [
+    277.1,
+    80.5,
+    295.4,
+    114.2
+   ]
+  },
+  "25": {
+   "v": "OP",
+   "photo": "web9.png",
+   "category": "bottle",
+   "score": 0.403,
+   "box": [
+    314.1,
+    192.5,
+    330.0,
+    221.0
+   ]
+  },
+  "26": {
+   "v": "X",
+   "photo": "pexels_32772137.jpeg",
+   "category": "box",
+   "score": 0.311,
+   "box": [
+    972.6,
+    411.4,
+    1139.1,
+    555.4
+   ]
+  },
+  "27": {
+   "v": "X",
+   "photo": "pexels_32772137.jpeg",
+   "category": "box",
+   "score": 0.314,
+   "box": [
+    1020.1,
+    575.0,
+    1200.8,
+    627.3
+   ]
+  },
+  "28": {
+   "v": "A",
+   "photo": "pexels_4046082.jpeg",
+   "category": "box",
+   "score": 0.314,
+   "box": [
+    1447.0,
+    596.0,
+    1547.7,
+    724.7
+   ]
+  },
+  "29": {
+   "v": "A",
+   "photo": "pexels_4046082.jpeg",
+   "category": "box",
+   "score": 0.345,
+   "box": [
+    1235.9,
+    693.8,
+    1301.8,
+    748.7
+   ]
+  },
+  "30": {
+   "v": "X",
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "box",
+   "score": 0.416,
+   "box": [
+    531.7,
+    665.9,
+    665.4,
+    845.1
+   ]
+  },
+  "31": {
+   "v": "A",
+   "photo": "unsplash_JUWY3uzN_Is.jpg",
+   "category": "box",
+   "score": 0.385,
+   "box": [
+    307.4,
+    478.5,
+    476.7,
+    560.9
+   ]
+  },
+  "32": {
+   "v": "X",
+   "photo": "unsplash_JUWY3uzN_Is.jpg",
+   "category": "box",
+   "score": 0.427,
+   "box": [
+    0.0,
+    689.9,
+    142.2,
+    784.5
+   ]
+  },
+  "33": {
+   "v": "OP",
+   "photo": "unsplash_bSoV4nbrkzA.jpg",
+   "category": "box",
+   "score": 0.418,
+   "box": [
+    428.4,
+    578.3,
+    513.2,
+    658.7
+   ]
+  },
+  "34": {
+   "v": "A",
+   "photo": "unsplash_bSoV4nbrkzA.jpg",
+   "category": "box",
+   "score": 0.399,
+   "box": [
+    727.6,
+    638.1,
+    852.3,
+    686.4
+   ]
+  },
+  "35": {
+   "v": "OP",
+   "photo": "unsplash_bSoV4nbrkzA.jpg",
+   "category": "box",
+   "score": 0.359,
+   "box": [
+    945.7,
+    706.5,
+    1037.0,
+    816.5
+   ]
+  },
+  "36": {
+   "v": "X",
+   "photo": "unsplash_bSoV4nbrkzA.jpg",
+   "category": "box",
+   "score": 0.327,
+   "box": [
+    363.9,
+    1030.0,
+    665.9,
+    1120.9
+   ]
+  },
+  "37": {
+   "v": "A",
+   "photo": "unsplash_e30JVKSKxnU.jpg",
+   "category": "box",
+   "score": 0.331,
+   "box": [
+    0.5,
+    919.4,
+    117.0,
+    991.9
+   ]
+  },
+  "38": {
+   "v": "X",
+   "photo": "unsplash_nzYc3Mcbh2E.jpg",
+   "category": "box",
+   "score": 0.317,
+   "box": [
+    25.8,
+    594.7,
+    952.0,
+    940.7
+   ]
+  },
+  "39": {
+   "v": "OP",
+   "photo": "web1.webp",
+   "category": "box",
+   "score": 0.516,
+   "box": [
+    1027.7,
+    448.2,
+    1195.7,
+    516.1
+   ]
+  },
+  "40": {
+   "v": "X",
+   "photo": "web2.webp",
+   "category": "box",
+   "score": 0.312,
+   "box": [
+    549.1,
+    358.8,
+    609.2,
+    393.3
+   ]
+  },
+  "41": {
+   "v": "A",
+   "photo": "web4.png",
+   "category": "box",
+   "score": 0.394,
+   "box": [
+    98.5,
+    153.1,
+    151.2,
+    207.1
+   ]
+  },
+  "42": {
+   "v": "X",
+   "photo": "web5.webp",
+   "category": "box",
+   "score": 0.343,
+   "box": [
+    416.0,
+    85.0,
+    527.2,
+    148.4
+   ]
+  },
+  "43": {
+   "v": "A",
+   "photo": "web5.webp",
+   "category": "box",
+   "score": 0.377,
+   "box": [
+    218.5,
+    157.4,
+    272.0,
+    231.8
+   ]
+  },
+  "44": {
+   "v": "OP",
+   "photo": "web6.webp",
+   "category": "box",
+   "score": 0.308,
+   "box": [
+    392.8,
+    192.7,
+    459.0,
+    247.8
+   ]
+  },
+  "45": {
+   "v": "X",
+   "photo": "web9.png",
+   "category": "box",
+   "score": 0.331,
+   "box": [
+    309.6,
+    158.5,
+    481.7,
+    265.6
+   ]
+  },
+  "46": {
+   "v": "X",
+   "photo": "no1.jpg",
+   "category": "clothes",
+   "score": 0.521,
+   "box": [
+    66.6,
+    576.4,
+    343.4,
+    833.9
+   ]
+  },
+  "47": {
+   "v": "X",
+   "photo": "pexels_12212549.jpeg",
+   "category": "clothes",
+   "score": 0.395,
+   "box": [
+    0.0,
+    0.6,
+    564.4,
+    533.8
+   ]
+  },
+  "48": {
+   "v": "A",
+   "photo": "pexels_18676193.jpeg",
+   "category": "clothes",
+   "score": 0.313,
+   "box": [
+    834.8,
+    241.4,
+    1052.3,
+    652.7
+   ]
+  },
+  "49": {
+   "v": "X",
+   "photo": "pexels_37073368.jpeg",
+   "category": "clothes",
+   "score": 0.366,
+   "box": [
+    392.7,
+    157.9,
+    754.3,
+    535.5
+   ]
+  },
+  "50": {
+   "v": "X",
+   "photo": "pexels_8782144.jpeg",
+   "category": "clothes",
+   "score": 0.356,
+   "box": [
+    291.9,
+    1478.7,
+    874.0,
+    2222.0
+   ]
+  },
+  "51": {
+   "v": "X",
+   "photo": "unsplash_JUWY3uzN_Is.jpg",
+   "category": "clothes",
+   "score": 0.316,
+   "box": [
+    1401.4,
+    32.1,
+    1548.3,
+    637.4
+   ]
+  },
+  "52": {
+   "v": "X",
+   "photo": "unsplash_JUWY3uzN_Is.jpg",
+   "category": "clothes",
+   "score": 0.35,
+   "box": [
+    1000.9,
+    788.5,
+    1507.2,
+    1198.3
+   ]
+  },
+  "53": {
+   "v": "A",
+   "photo": "unsplash_bSoV4nbrkzA.jpg",
+   "category": "clothes",
+   "score": 0.301,
+   "box": [
+    688.4,
+    277.8,
+    836.6,
+    441.2
+   ]
+  },
+  "54": {
+   "v": "A",
+   "photo": "unsplash_eZAvjULkrsY.jpg",
+   "category": "clothes",
+   "score": 0.353,
+   "box": [
+    629.4,
+    433.0,
+    938.5,
+    661.3
+   ]
+  },
+  "55": {
+   "v": "X",
+   "photo": "web1.webp",
+   "category": "clothes",
+   "score": 0.498,
+   "box": [
+    1039.0,
+    -0.2,
+    1187.5,
+    270.7
+   ]
+  },
+  "56": {
+   "v": "OP",
+   "photo": "web2.webp",
+   "category": "clothes",
+   "score": 0.358,
+   "box": [
+    602.5,
+    382.2,
+    736.1,
+    541.8
+   ]
+  },
+  "57": {
+   "v": "X",
+   "photo": "web5.webp",
+   "category": "clothes",
+   "score": 0.426,
+   "box": [
+    15.5,
+    331.1,
+    188.9,
+    541.3
+   ]
+  },
+  "58": {
+   "v": "A",
+   "photo": "web6.webp",
+   "category": "clothes",
+   "score": 0.308,
+   "box": [
+    0.0,
+    162.1,
+    54.1,
+    255.7
+   ]
+  },
+  "59": {
+   "v": "OP",
+   "photo": "web9.png",
+   "category": "clothes",
+   "score": 0.336,
+   "box": [
+    250.0,
+    385.0,
+    313.8,
+    454.2
+   ]
+  },
+  "60": {
+   "v": "OP",
+   "photo": "pexels_20988472.jpeg",
+   "category": "shoes",
+   "score": 0.309,
+   "box": [
+    414.3,
+    1569.2,
+    892.3,
+    1867.9
+   ]
+  }
+ }
+}

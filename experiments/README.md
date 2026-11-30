@@ -32,6 +32,9 @@
 | `run_e1d.py` | 가구 미끼를 섞은 묶음 질의와 시간 측정 |
 | `run_base_all.py`, `timing_base.py` | tiny와 base 모델 비교(결과, 속도) |
 | `time_methods.py` | 해상도(`t1`)와 배치 처리(`t2`)의 시간·정확도 검증 |
+| `run_e2.py` | 사진 조각내기(겹치는 4조각)로 카테고리 6개를 조각마다 질의 (사진당 약 90초) |
+| `run_variants.py` | 카테고리 이름 변형 13개와 text_threshold 5개 값을 40장에 질의 (사진당 약 1분) |
+| `run_rooms.py` | 내 방 사진(`data/room1_*`, `room2_*`)에 기본 6개와 미끼 묶음을 질의 |
 
 ### 분석 (저장된 결과와 채점으로 계산, 모델 필요 없음)
 
@@ -43,6 +46,11 @@
 | 틀린 박스 유형 | `wrong_notes.py`(메모 모음), `wrong_types.py`(유형 분류) |
 | 모델 크기 | `compare_base.py`, `base_sheets.py`, `base_final.py`, `user_vs_base.py` |
 | 옷 표현 | `garment_new_boxes.py`, `garment_compare.py` |
+| 조각내기 | `e2_analysis.py`(새 박스 집계, 채점용 이미지), `e2_save.py`(채점 저장·정밀도) |
+| 설정별 기여도 | `ablation.py`(큰 박스 제거·미끼·점수 기준 조합과 부트스트랩 구간, `outputs/ablation.json`), `pareto_fig.py`(`docs/eval/config_comparison.png`) |
+| 채점자 일치도 | `agreement.py`(사용자 판정 대 Claude 채점, Cohen의 카파) |
+| 이름 변형 | `variants_analysis.py`(정밀도, 상대 재현율, 채점용 이미지), `variants_save.py`(채점 저장) |
+| 내 방 사진 | `rooms_analysis.py`(박스 수, 층화 표본 채점 이미지), `rooms_extra.py`(보충 채점), `rooms_save.py`(채점 저장, 사전 규칙 비교) |
 | 순서 | `order_check.py`(카테고리 순서를 바꿔도 최종 박스가 같은가) |
 | 크기·편향 | `size_filter_check.py`, `size_by_category.py`, `photo_bias.py`, `bias_sensitivity.py`, `selection_bias.py`, `skipped.py`, `per_category.py` |
 | 사용자 vs AI 채점 | `compare_user_ai.py` |
@@ -54,4 +62,7 @@
 - 미끼: cushion + shelf + comforter + blanket은 틀린 박스 40% 제거, 맞는 박스 3.8% 손실. 한 문장 묶음은 질의 1번 시간
 - 미끼 박스 자체 정밀도: pillow 91%, shelf 58%, cushion 10%
 - 시간: 해상도를 낮추면 맞는 박스를 잃고, 배치 처리는 약 -22%, 카테고리 순서는 총 시간과 결과를 바꾸지 않음
-- 카테고리별 점수 기준은 가설 단계이고 내 방 사진 검증용에서 한 번만 확인한다.
+- 조각내기(E2): 새 박스 157건, 표본 정밀도 28%(같은 점수 구간 원래 박스와 비슷), 맞는 박스 약 +31%, 시간 약 4배
+- 설정별 기여도: 점수 기준이 정밀도를 좌우하고 미끼는 +1.8%p, 큰 박스 제거는 0과 구별 안 됨. 채점자 카파 0.84(애매 제외)
+- 카테고리 이름: 구체적 이름은 정밀도 소폭 상승·재현율 손실, text_threshold는 결과에 영향 없음
+- 카테고리별 점수 기준은 내 방 사진 검증에서 지지되지 않았다(room2 -21.1%p). 내 방 0.30 정밀도는 55.8%.
