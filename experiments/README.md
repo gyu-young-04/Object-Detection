@@ -76,3 +76,7 @@
 - 더 찾기: `src/detect_owl.py`, `src/findmore.py`(OWLv2로 기본 결과에 없는 박스를 찾아 `outputs/findmore_results.json`), 화면 체크 칸(`web/index.html`, `app.py`의 `?more=1`). 병/신발/상자의 웹 확인은 `web_owl_analysis.py 100000 rest`, `web_owl_save2.py`. OWLv2 양자화는 `quantize_owl.py`(점수가 쪼그라들어 재현율 감소)
 - 두 모델 합의 신호: `consensus.py`(DINO와 OWLv2가 같은 위치에 낸 박스의 정밀도, 모델 실행 없음). DINO만 낸 박스는 정밀도 14~54%로 낮음(웹 옷 23%, 책 30%). `docs/eval/consensus_results.txt`
 - 전체 합산 표: `headline.py`(내 방 12장, 옷/책/가방 합계: OWLv2 단독이 맞는 박스 148개 정밀도 81%, DINO 기본 32개 64%), 점수 보정 `calibration.py`(점수가 높을수록 정밀도 대체로 상승), OWLv2 이름 변형 `run_owl_names.py`, `owl_names_eval.py`(`book on a shelf`가 책장 영역 76% 덮음). 표는 `docs/eval/headline_results.txt`, `calibration_results.txt`, `owl_names_results.txt`
+- 35장 검증과 모델 비교: `regions_rest.py`(나머지 23장의 정답 영역), `model_compare.py`(모델 x 이름 x 점수 기준 곡선, 12장에서 기준 선택 후 23장 검증, `/compare` 화면용 `outputs/compare_data.json` 생성). OWLv2 base가 검증 23장에서 정밀도 81.8%, 같은 덮은 비율에서는 OWLv2 large 86% > base 77% > DINO 52~55% > OmDet-Turbo 40%. 표 `docs/eval/model_compare_results.txt`, `headline_results_room35.txt`, `headline_results_rest23.txt`
+- 다른 모델 계열: `run_other_models.py`(OmDet-Turbo는 사진당 2.6초지만 정밀도 낮음, MM-Grounding-DINO는 이 환경에서 박스가 깨져 `--force` 없이는 실행하지 않음), OWLv2 large는 `run_owlv2.py large`(입력 1008, 사진당 약 42초)
+- OWLv2 선택 양자화: `quantize_owl_sel.py`, `quantize_sel_eval.py`. 머리를 fp32로 두어도 점수 쪼그라듦은 그대로, 점수 기준을 낮추면 fp32와 비슷(검증 전). 표 `docs/eval/owlv2_int8_selective_results.txt`
+- 비교 화면: `python src\app.py` 후 `http://localhost:5000/compare` (읽기 전용, 판정 도구와 별개)

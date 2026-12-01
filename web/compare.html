@@ -66,6 +66,11 @@
       <div class="scroll"><table><thead><tr><th>모델</th><th>기준(옷/책/가방)</th><th>B 정밀도(95%)</th><th>덮음</th></tr></thead><tbody id="picked"></tbody></table></div>
     </div>
     <div class="card">
+      <h2>④ 같은 점수 기준에서 나란히 (35장 전체)</h2>
+      <p class="muted">점수 척도가 모델마다 달라서, 모델마다 "덮은 비율이 63% 이상 유지되는 가장 높은 점수 기준"을 골라 정밀도를 비교했어요. 덮은 비율이 비슷한 지점끼리 비교하는 거라 공정해요. 12장에서 고른 ③과 달리 35장 전체로 센 값이에요.</p>
+      <div class="scroll"><table><thead><tr><th>모델</th><th>기준</th><th>정밀도(95%)</th><th>덮음</th><th>맞음/틀림</th></tr></thead><tbody id="fixed"></tbody></table></div>
+    </div>
+    <div class="card">
       <h2>읽는 법과 한계</h2>
       <ul class="muted" style="padding-left:18px;margin:0">
         <li>정답 영역은 한 사람(Claude)이 거칠게 그렸고, 애매한 물건은 정답에 넣지 않았어요.</li>
@@ -144,7 +149,17 @@ function renderPicked() {
     return `<tr><td>${sys}</td><td>${t.clothes}/${t.book}/${t.bag}</td><td>${(b.precision * 100).toFixed(1)}% (${Math.round(b.lo * 100)}~${Math.round(b.hi * 100)})</td><td>${Math.round(b.coverage * 100)}%</td></tr>`;
   }).join("");
 }
-init();
+function wilson(k, n) { const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [c - h, c + h]; }
+function renderFixed() {
+  // 덮은 비율이 65% 이상인 점수 기준 중 가장 높은 것(정밀도가 가장 높은 지점)을 모델마다 고른다
+  $("fixed").innerHTML = D.systems.map((sys) => {
+    const ok = D.curves["기본 이름"][sys].filter((q) => q.right + q.wrong > 0 && q.coverage >= 0.63);
+    if (!ok.length) return `<tr><td>${sys}</td><td colspan="4" class="muted">덮은 비율 63% 이상인 기준 없음</td></tr>`;
+    const q = ok[ok.length - 1], [lo, hi] = wilson(q.right, q.right + q.wrong);
+    return `<tr><td>${sys}</td><td>${q.thr}</td><td>${(q.precision * 100).toFixed(1)}% (${Math.round(lo * 100)}~${Math.round(hi * 100)})</td><td>${Math.round(q.coverage * 100)}%</td><td>${q.right}/${q.wrong}</td></tr>`;
+  }).join("");
+}
+init().then(() => { if (D) renderFixed(); });
 </script>
 </body>
 </html>
