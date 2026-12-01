@@ -24,7 +24,11 @@ QUERIES = ["clothes", "jacket", "book", "books", "bag", "handbag"]
 THR = 0.05
 MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
 STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
-WEB = len(sys.argv) > 1 and sys.argv[1] == "web"  # python run_owlv2.py web -> 웹 사진 40장(채점된 사진) + 나머지 카테고리 질의도 함께
+WEB = "web" in sys.argv[1:]  # python run_owlv2.py web -> 웹 사진 40장(채점된 사진) + 나머지 카테고리 질의도 함께
+REST = "rest" in sys.argv[1:]  # python run_owlv2.py rest -> 내 방 표본 12장을 뺀 나머지 23장
+if "large" in sys.argv[1:]:  # python run_owlv2.py [web|rest] large -> OWLv2 large 모델(결과 파일 이름에 _large)
+    MODEL_ID = "google/owlv2-large-patch14-ensemble"
+SUFFIX = ("_large" if MODEL_ID.endswith("large-patch14-ensemble") else "")
 if WEB:
     QUERIES = QUERIES + ["bottle", "shoes", "box"]
     E = os.path.join(ROOT, "docs", "eval")
@@ -34,13 +38,14 @@ if WEB:
             if nm not in {"web7.webp", "web8.webp"} and nm not in photos:
                 photos.append(nm)
 else:
-    photos = sorted(n for n in os.listdir(os.path.join(ROOT, "data")) if n.startswith(("room1_", "room2_")))[::3]
+    all_photos = sorted(n for n in os.listdir(os.path.join(ROOT, "data")) if n.startswith(("room1_", "room2_")))
+    photos = [n for n in all_photos if n not in all_photos[::3]] if REST else all_photos[::3]  # rest: 표본 12장을 뺀 나머지 23장
 t0 = time.time()
 processor = Owlv2Processor.from_pretrained(MODEL_ID)
 model = Owlv2ForObjectDetection.from_pretrained(MODEL_ID)
 model.eval()
 print(f"모델 로드 {time.time() - t0:.0f}초", flush=True)
-out_path = os.path.join(ROOT, "outputs", "detections_owlv2_web.json" if WEB else "detections_owlv2.json")
+out_path = os.path.join(ROOT, "outputs", f"detections_owlv2{SUFFIX}{'_web' if WEB else '_rest' if REST else ''}.json")
 results = json.load(open(out_path, encoding="utf-8")) if os.path.exists(out_path) else {}
 for n, name in enumerate(photos, 1):
     if name in results:

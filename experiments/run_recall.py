@@ -29,11 +29,17 @@ QUERIES = {
     "bag": "bag", "handbag": "handbag", "tote bag": "tote bag", "backpack": "backpack", "purse": "purse", "bag+handbag+backpack": "bag. handbag. backpack",
 }
 BOX_THR = 0.15
-photos = sorted(n for n in os.listdir(os.path.join(ROOT, "data")) if n.startswith(("room1_", "room2_")))[::3]
+all_photos = sorted(n for n in os.listdir(os.path.join(ROOT, "data")) if n.startswith(("room1_", "room2_")))
+REST = len(sys.argv) > 1 and sys.argv[1] == "rest"  # python run_recall.py rest -> 표본 12장을 뺀 나머지 23장, 질의는 headline에 쓰는 6개만
+if REST:
+    photos = [n for n in all_photos if n not in all_photos[::3]]
+    QUERIES = {k: QUERIES[k] for k in ["clothes", "jacket", "book", "books", "bag", "handbag"]}
+else:
+    photos = all_photos[::3]
 print(f"사진 {len(photos)}장, 사진당 질의 {len(QUERIES)}번", flush=True)
 processor, model = load_model()
 set_size(processor, 400)
-out_path = os.path.join(ROOT, "outputs", "detections_recall.json")
+out_path = os.path.join(ROOT, "outputs", "detections_recall_rest.json" if REST else "detections_recall.json")
 results = json.load(open(out_path, encoding="utf-8")) if os.path.exists(out_path) else {}
 t_all = time.time()
 for n, name in enumerate(photos, 1):

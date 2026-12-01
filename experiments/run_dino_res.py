@@ -18,10 +18,12 @@ from pipeline import set_size
 
 SIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 800
 QUERIES = ["clothes", "jacket", "book", "books", "bag", "handbag"]
-photos = sorted(n for n in os.listdir(os.path.join(ROOT, "data")) if n.startswith(("room1_", "room2_")))[::3]
+all_photos = sorted(n for n in os.listdir(os.path.join(ROOT, "data")) if n.startswith(("room1_", "room2_")))
+REST = len(sys.argv) > 2 and sys.argv[2] == "rest"  # python run_dino_res.py 800 rest -> 표본 12장을 뺀 나머지 23장
+photos = [n for n in all_photos if n not in all_photos[::3]] if REST else all_photos[::3]
 processor, model = load_model()
 set_size(processor, SIZE)
-out_path = os.path.join(ROOT, "outputs", f"detections_dino{SIZE}.json")
+out_path = os.path.join(ROOT, "outputs", f"detections_dino{SIZE}{'_rest' if REST else ''}.json")
 results = json.load(open(out_path, encoding="utf-8")) if os.path.exists(out_path) else {}
 for n, name in enumerate(photos, 1):
     if name in results:
