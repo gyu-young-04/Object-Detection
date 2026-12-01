@@ -19,6 +19,11 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from merge import remove_duplicates
 
 MODEL, SET = sys.argv[1], sys.argv[2]
+if MODEL == "mmgdino" and "--force" not in sys.argv:
+    # 이 환경(transformers 5.17)에서는 MM-Grounding-DINO가 폭이 거의 0인 박스를 낸다. 가중치는 빠짐없이 불러와지는데(missing_keys 0)
+    # 모델이 내는 원래 박스(pred_boxes)부터 퇴화해 있어서 후처리 문제가 아니다. 원인을 못 찾았으므로 성능 비교에 쓰지 않고 실행도 막는다.
+    print("mmgdino는 이 환경에서 박스가 깨져서 건너뜀 (--force로 강제 실행)")
+    sys.exit(0)
 IDS = {"mmgdino": "openmmlab-community/mm_grounding_dino_tiny_o365v1_goldg_v3det", "omdet": "omlab/omdet-turbo-swin-tiny-hf"}
 QUERIES = ["clothes", "jacket", "book", "books", "bag", "handbag"]
 THR = 0.05

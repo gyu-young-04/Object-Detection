@@ -29,7 +29,7 @@ SYSTEMS = {  # 이름: 결과 파일들(합쳐서 쓴다)
     "DINO 800": ["detections_dino800.json", "detections_dino800_rest.json"],
     "OWLv2 base": ["detections_owlv2.json", "detections_owlv2_rest.json"],
     "OWLv2 large": ["detections_owlv2_large.json", "detections_owlv2_large_rest.json"],
-    "MM-Grounding-DINO": ["detections_mmgdino_rooms35.json"],
+    # MM-Grounding-DINO는 이 환경에서 박스가 깨져(폭 0) 비교에서 뺐다. 저장 파일(detections_mmgdino_rooms35.json)은 증거로 남겨 둔다. run_other_models.py 참고
     "OmDet-Turbo": ["detections_omdet_rooms35.json"],
 }
 NAMESETS = {"기본 이름": {"clothes": "clothes", "book": "book", "bag": "bag"}, "조정 이름": {"clothes": "jacket", "book": "books", "bag": "handbag"}}
@@ -66,7 +66,9 @@ def wilson(k, n, z=1.96):
 
 
 def boxes_of(s, p, name, thr):
-    pool = [{"category": "q", "score": b["score"], "box": b["box"]} for b in data[s][p]["q"][name] if b["score"] >= thr]
+    # 넓이가 0인 박스(MM-Grounding-DINO가 낮은 점수에서 가끔 냄)는 박스가 아니므로 버린다
+    pool = [{"category": "q", "score": b["score"], "box": b["box"]} for b in data[s][p]["q"][name]
+            if b["score"] >= thr and b["box"][2] > b["box"][0] and b["box"][3] > b["box"][1]]
     return remove_containers(remove_duplicates(sorted(pool, key=lambda d: -d["score"])), 0.8)
 
 

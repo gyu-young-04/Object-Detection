@@ -29,6 +29,7 @@ REST = "rest" in sys.argv[1:]  # python run_owlv2.py rest -> 내 방 표본 12�
 if "large" in sys.argv[1:]:  # python run_owlv2.py [web|rest] large -> OWLv2 large 모델(결과 파일 이름에 _large)
     MODEL_ID = "google/owlv2-large-patch14-ensemble"
 SUFFIX = ("_large" if MODEL_ID.endswith("large-patch14-ensemble") else "")
+IMG = 1008 if SUFFIX else 960  # 모델이 보는 정사각형 한 변: base(패치 16)는 960, large(패치 14)는 1008
 if WEB:
     QUERIES = QUERIES + ["bottle", "shoes", "box"]
     E = os.path.join(ROOT, "docs", "eval")
@@ -57,7 +58,7 @@ for n, name in enumerate(photos, 1):
     S = max(W, H)
     arr = np.full((S, S, 3), 0.5, dtype=np.float32)
     arr[:H, :W] = np.asarray(image, dtype=np.float32) / 255.0
-    sq = Image.fromarray((arr * 255).astype(np.uint8)).resize((960, 960), Image.BILINEAR)
+    sq = Image.fromarray((arr * 255).astype(np.uint8)).resize((IMG, IMG), Image.BILINEAR)
     px = (np.asarray(sq, dtype=np.float32) / 255.0 - MEAN) / STD
     pixel_values = torch.from_numpy(px.transpose(2, 0, 1)).unsqueeze(0)
     tok = processor.tokenizer(QUERIES, padding="max_length", max_length=16, truncation=True, return_tensors="pt")
