@@ -81,6 +81,21 @@ def findmore_available():
     return jsonify({"available": os.path.exists(FINDMORE_PATH)})
 
 
+@app.route("/compare")
+def compare_page():
+    # 모델 비교와 트레이드오프를 보여 주는 읽기 전용 화면 (판정하는 화면과 따로)
+    return send_from_directory(WEB_DIR, "compare.html")
+
+
+@app.route("/api/compare")
+def compare_data():
+    # experiments/model_compare.py 가 만든 비교 데이터(모델별 박스, 점수 기준별 곡선, 자동 선택 결과). 없으면 404
+    path = os.path.join(ROOT, "outputs", "compare_data.json")
+    if not os.path.exists(path):
+        return jsonify({"error": "python experiments\\model_compare.py 를 먼저 실행하세요"}), 404
+    return send_from_directory(os.path.dirname(path), "compare_data.json")
+
+
 #사진이름으로 해당 사진을 브라우저에게 보내는 api
 @app.route("/photos/<name>")
 def photo(name):

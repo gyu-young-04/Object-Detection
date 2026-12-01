@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모델 비교와 트레이드오프</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1b; --card:#ffffff; --line:#d9d8d2; --muted:#6b6a64; --gt:#1d9b6c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161615; --fg:#ececea; --card:#222221; --line:#3a3a38; --muted:#a3a29b; --gt:#4ccf9a; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font-family: "Malgun Gothic", system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .main { flex: 2 1 480px; min-width: 0; }
+  .side { flex: 1 1 320px; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  button, select { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+  button.on { outline: 2px solid var(--fg); }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .wrap { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+  .wrap img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+  #layer { position: absolute; inset: 0; pointer-events: none; }
+  .box { position: absolute; border: 2px solid var(--c); }
+  .gt { position: absolute; border: 2px dashed var(--gt); background: rgba(29, 155, 108, .12); }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  svg text { fill: var(--fg); font-size: 11px; }
+  svg .axis { stroke: var(--muted); stroke-width: 1; }
+  svg .grid { stroke: var(--line); stroke-width: 1; }
+</style>
+</head>
+<body>
+<h1>모델 비교와 트레이드오프</h1>
+<p class="muted">내 방 사진 35장, 옷·책·가방. 사람이 판정하는 화면이 아니라 "새 모델과 설정을 이런 방식으로 평가했고, 수치가 이렇게 나왔다"를 보여 주는 읽기 전용 화면이에요. 정답은 채점자(Claude)가 사진마다 물건이 있는 영역을 직접 그린 것(초록 점선)이고, 박스의 50% 이상이 그 영역 안이면 맞는 박스로 셉니다.</p>
+<div class="layout">
+  <div class="main">
+    <div class="card">
+      <h2>① 한 사진에서 모델별로 보기</h2>
+      <div class="row">
+        <button onclick="move(-1)">◀</button><select id="photo" onchange="draw()"></select><button onclick="move(1)">▶</button>
+        <span id="sample" class="muted"></span>
+      </div>
+      <div class="row" id="sysBtns"></div>
+      <div class="row" id="catBtns"></div>
+      <div class="wrap"><img id="img" alt="방 사진"><div id="layer"></div></div>
+      <p class="muted" id="counts"></p>
+    </div>
+    <div class="card">
+      <h2>② 점수 기준을 바꾸면: 정밀도와 덮은 비율의 트레이드오프</h2>
+      <div class="row"><span class="muted">질의 이름</span><button id="nsA" onclick="setNs('기본 이름')">기본 (clothes/book/bag)</button><button id="nsB" onclick="setNs('조정 이름')">조정 (jacket/books/handbag)</button></div>
+      <svg id="chart" viewBox="0 0 520 330" width="100%" role="img" aria-label="점수 기준별 정밀도와 덮은 비율"></svg>
+      <p class="muted">점이 오른쪽 위일수록 좋아요(덮은 비율과 정밀도가 모두 높음). 선을 따라 점수 기준을 올리면 정밀도는 오르고 덮은 비율은 내려가요. 점 위에 마우스를 올리면 기준 값이 보여요.</p>
+    </div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <h2>③ 자동으로 고른 점수 기준의 검증 결과</h2>
+      <p class="muted">12장(A)에서 정밀도와 덮은 비율의 조화평균이 최대인 점수 기준을 고르고, 나머지 23장(B)에서 검증했어요. 모든 모델에 같은 규칙이에요.</p>
+      <div class="scroll"><table><thead><tr><th>모델</th><th>기준(옷/책/가방)</th><th>B 정밀도(95%)</th><th>덮음</th></tr></thead><tbody id="picked"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>읽는 법과 한계</h2>
+      <ul class="muted" style="padding-left:18px;margin:0">
+        <li>정답 영역은 한 사람(Claude)이 거칠게 그렸고, 애매한 물건은 정답에 넣지 않았어요.</li>
+        <li>사진은 한 사람의 방 35장이라 다른 방에는 그대로 일반화할 수 없어요.</li>
+        <li>구간(95%)이 서로 겹치면 차이가 우연일 수 있어요.</li>
+        <li>점수 척도는 모델마다 달라요. 같은 숫자를 비교하지 말고 곡선의 모양을 비교하세요.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const CAT_KO = {clothes: "옷", book: "책", bag: "가방"};
+const CAT_COLOR = {clothes: "#e63946", book: "#1d6fdb", bag: "#f4a261"};
+const SYS_COLOR = ["#1d6fdb", "#8338ec", "#e63946", "#f4a261", "#2a9d8f", "#6e6e6e"];
+let D = null, names = [], activeSys = null, activeCats = new Set(["clothes", "book", "bag"]), ns = "기본 이름";
+const $ = (id) => document.getElementById(id);
+
+async function init() {
+  const res = await fetch("/api/compare");
+  if (!res.ok) { document.body.insertAdjacentHTML("beforeend", '<p class="muted">비교 데이터가 없어요. python experiments\\model_compare.py 를 먼저 실행하세요.</p>'); return; }
+  D = await res.json();
+  names = Object.keys(D.photos);
+  activeSys = D.systems[0];
+  $("photo").innerHTML = names.map((n) => `<option>${n}</option>`).join("");
+  $("sysBtns").innerHTML = D.systems.map((s, i) => `<button data-s="${s}" onclick="pickSys('${s}')"><span class="sw" style="background:${SYS_COLOR[i % 6]}"></span>${s}</button>`).join("");
+  $("catBtns").innerHTML = Object.keys(CAT_KO).map((c) => `<button data-c="${c}" onclick="toggleCat('${c}')"><span class="sw" style="background:${CAT_COLOR[c]}"></span>${CAT_KO[c]}</button>`).join("");
+  renderPicked(); setNs("기본 이름"); draw();
+}
+function move(d) { const s = $("photo"); s.selectedIndex = (s.selectedIndex + d + names.length) % names.length; draw(); }
+function pickSys(s) { activeSys = s; draw(); }
+function toggleCat(c) { activeCats.has(c) ? activeCats.delete(c) : activeCats.add(c); draw(); }
+function draw() {
+  const name = $("photo").value, p = D.photos[name];
+  document.querySelectorAll("#sysBtns button").forEach((b) => b.classList.toggle("on", b.dataset.s === activeSys));
+  document.querySelectorAll("#catBtns button").forEach((b) => b.classList.toggle("on", activeCats.has(b.dataset.c)));
+  $("sample").textContent = p.sample === "A" ? "표본 A (점수 기준을 정한 12장)" : "표본 B (검증 23장)";
+  const img = $("img");
+  img.onload = () => paint(p);
+  img.src = "/photos/" + encodeURIComponent(name);
+  if (img.complete && img.naturalWidth) paint(p);
+}
+function paint(p) {
+  const layer = $("layer"); layer.innerHTML = "";
+  const [W, H] = p.size, pct = (b) => `left:${b[0] / W * 100}%;top:${b[1] / H * 100}%;width:${(b[2] - b[0]) / W * 100}%;height:${(b[3] - b[1]) / H * 100}%`;
+  const lines = [];
+  for (const c of activeCats) {
+    p.regions[c].forEach((r) => { const e = document.createElement("div"); e.className = "gt"; e.style.cssText = pct(r); layer.appendChild(e); });
+    const bs = p.systems[activeSys][c];
+    bs.forEach((b) => { const e = document.createElement("div"); e.className = "box"; e.style.cssText = pct(b.box) + `;--c:${CAT_COLOR[c]}`; layer.appendChild(e); });
+    lines.push(`${CAT_KO[c]}: 정답 영역 ${p.regions[c].length}곳, ${activeSys} 박스 ${bs.length}개`);
+  }
+  $("counts").textContent = lines.join(" · ") + "  (초록 점선 = 정답 영역, 실선 = 모델 박스)";
+}
+function setNs(n) { ns = n; $("nsA").classList.toggle("on", n === "기본 이름"); $("nsB").classList.toggle("on", n === "조정 이름"); chart(); }
+function chart() {
+  const svg = $("chart"), L = 44, T = 10, R = 510, B = 290, w = R - L, h = B - T;
+  const x = (c) => L + c * w, y = (p) => B - p * h;
+  let s = "";
+  for (let v = 0; v <= 1.001; v += 0.2) {
+    s += `<line class="grid" x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text x="4" y="${y(v) + 4}">${Math.round(v * 100)}%</text>`;
+    s += `<line class="grid" y1="${T}" y2="${B}" x1="${x(v)}" x2="${x(v)}"/><text x="${x(v) - 8}" y="${B + 14}">${Math.round(v * 100)}%</text>`;
+  }
+  s += `<text x="${L + w / 2 - 50}" y="${B + 30}">덮은 비율(재현율에 해당)</text><text x="2" y="${T + 6}" transform="rotate(-90 12 ${T + 90})">정밀도</text>`;
+  D.systems.forEach((sys, i) => {
+    const pts = D.curves[ns][sys].filter((q) => q.right + q.wrong > 0);
+    s += `<polyline fill="none" stroke="${SYS_COLOR[i % 6]}" stroke-width="2" points="${pts.map((q) => `${x(q.coverage)},${y(q.precision)}`).join(" ")}"/>`;
+    pts.forEach((q) => { s += `<circle cx="${x(q.coverage)}" cy="${y(q.precision)}" r="3.5" fill="${SYS_COLOR[i % 6]}"><title>${sys} 기준 ${q.thr}: 정밀도 ${Math.round(q.precision * 100)}%, 덮음 ${Math.round(q.coverage * 100)}%, 맞음 ${q.right} / 틀림 ${q.wrong}</title></circle>`; });
+  });
+  D.systems.forEach((sys, i) => { s += `<rect x="${L + i * 84}" y="${B + 38}" width="10" height="10" fill="${SYS_COLOR[i % 6]}"/><text x="${L + i * 84 + 14}" y="${B + 47}">${sys}</text>`; });
+  svg.setAttribute("viewBox", "0 0 520 345");
+  svg.innerHTML = s;
+}
+function renderPicked() {
+  $("picked").innerHTML = D.systems.map((sys) => {
+    const p = D.picked["기본 이름"][sys], b = p.B, t = p.thr;
+    return `<tr><td>${sys}</td><td>${t.clothes}/${t.book}/${t.bag}</td><td>${(b.precision * 100).toFixed(1)}% (${Math.round(b.lo * 100)}~${Math.round(b.hi * 100)})</td><td>${Math.round(b.coverage * 100)}%</td></tr>`;
+  }).join("");
+}
+init();
+</script>
+</body>
+</html>
