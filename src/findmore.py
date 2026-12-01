@@ -1,7 +1,8 @@
 # [findmore.py] "더 찾기": 기본 결과(Grounding DINO, 보수적)에 없는 물건을 OWLv2로 더 찾아서 따로 저장한다.
 #   흐름: 기본 결과 JSON 읽기 -> 사진마다 OWLv2로 카테고리 6개를 한 번에 질의 -> 카테고리별 점수 기준으로 거르기 -> 중복/포개짐 정리
 #         -> 기본 박스와 같은 위치(같은 카테고리, 겹침 0.5 초과)인 박스는 버리기 -> 목적지 붙이기 -> outputs/findmore_results.json
-#   화면(app.py)은 이 파일이 있으면 "더 찾기" 체크로 이 박스들을 점선으로 더 보여준다. 모델을 돌리는 것은 이 파일뿐이다.
+#   반대로 "기본 박스 중 OWLv2가 못 찾은 것"(unconfirmed)도 함께 저장한다. 두 모델이 모두 찾은 박스보다 맞는 비율이 낮아서 "확인 필요"로 표시하는 데 쓴다.
+#   화면(app.py)은 이 파일이 있으면 "더 찾기" 체크로 이 박스들을 점선으로 더 보여주고, 확인 필요 박스에 표시를 단다. 모델을 돌리는 것은 이 파일뿐이다.
 # 실행: python src\findmore.py   (처음에는 OWLv2 약 590MB를 내려받는다. 사진당 약 8초)
 import json
 import os
@@ -28,9 +29,13 @@ OUT_PATH = os.path.join(ROOT, "outputs", "findmore_results.json")
 
 
 def find_more(image, base_detections, processor, model):
-    # 한 사진에서 기본 결과(base_detections)에 없는 박스만 돌려준다 (각 박스에 "extra": True와 목적지 정보가 붙는다)
+    # 한 사진에서 두 가지를 돌려준다.
+    #   extras      : 기본 결과(base_detections)에 없는 박스 (각 박스에 "extra": True와 목적지 정보가 붙는다)
+    #   unconfirmed : 기본 박스 중 OWLv2가 같은 위치(같은 카테고리, 겹침 0.5 초과)에서 찾지 못한 것의 좌표 목록
+    #                 ("DINO만 찾은 박스". 웹 40장에서 이런 박스는 맞는 비율이 낮았다: 옷 23%, 책 30%, 가방 46%)
     found = detect_owl(image, CATEGORIES, processor, model, min_score=min(MIN_SCORE.values()))
     extras = []
+    unconfirmed = []
     for cat in CATEGORIES:
         mine = [d for d in found if d["category"] == cat and d["score"] >= MIN_SCORE[cat]]
         mine = remove_containers(remove_duplicates(mine))
@@ -38,8 +43,11 @@ def find_more(image, base_detections, processor, model):
             if not any(b["category"] == cat and iou(b["box"], d["box"]) > SAME_IOU for b in base_detections):
                 d["extra"] = True
                 extras.append(d)
+        for b in base_detections:
+            if b["category"] == cat and not any(iou(b["box"], d["box"]) > SAME_IOU for d in mine):
+                unconfirmed.append(b["box"])
     attach_destination(extras)
-    return extras
+    return extras, unconfirmed
 
 
 if __name__ == "__main__":
@@ -53,9 +61,9 @@ if __name__ == "__main__":
         t0 = time.time()
         image = Image.open(os.path.join(ROOT, "data", name)).convert("RGB")
         shown = remove_containers(r["detections"])  # 화면(app.py)이 실제로 보여주는 기본 박스와 비교한다
-        extras = find_more(image, shown, processor, model)
-        result[name] = {"detections": extras}
-        print(f"[{n}/{len(base)}] {name}: 기본 {len(r['detections'])}건 + 더 찾기 {len(extras)}건 ({time.time() - t0:.0f}초)", flush=True)
+        extras, unconfirmed = find_more(image, shown, processor, model)
+        result[name] = {"detections": extras, "unconfirmed": unconfirmed}
+        print(f"[{n}/{len(base)}] {name}: 기본 {len(r['detections'])}건 + 더 찾기 {len(extras)}건, 확인 필요 {len(unconfirmed)}건 ({time.time() - t0:.0f}초)", flush=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print("저장:", OUT_PATH)

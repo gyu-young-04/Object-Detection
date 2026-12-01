@@ -28,6 +28,7 @@
   .box:hover { background: rgba(255, 255, 255, .18); }
   .box.selected { outline: 3px solid #fff; box-shadow: 0 0 0 2px #000; }
   .box.extra { border-style: dashed; }  /* "더 찾기"로 더해진 박스는 점선 */
+  .box.unconf { border-style: dotted; border-width: 3px; }  /* 기본 박스인데 OWLv2가 못 찾은 박스(확인 필요)는 점 테두리 */
   .box.v-O { background: rgba(42, 157, 111, .30); }
   .box.v-P { background: rgba(58, 134, 255, .30); }
   .box.v-U { background: rgba(140, 140, 140, .35); }
@@ -47,7 +48,7 @@
       <button onclick="showPhoto(idx - 1)">◀ 이전</button>
       <button onclick="showPhoto(idx + 1)">다음 ▶</button>
       <span id="pos" class="muted"></span>
-      <label id="moreWrap" class="muted" hidden><input type="checkbox" id="more" onchange="toggleMore()"> 더 찾기 (느리고 틀린 박스도 늘어요 · 점선)</label>
+      <label id="moreWrap" class="muted" hidden><input type="checkbox" id="more" onchange="toggleMore()"> 더 찾기 (느리고 틀린 박스도 늘어요 · 점선 = 새로 찾은 박스, 점 테두리 + ? = 확인 필요)</label>
     </div>
     <div class="wrap">
       <img id="img" alt="방 사진">
@@ -67,7 +68,7 @@
     <div class="card">
       <b>내 방 통계 (안내 순서)</b>
       <table>
-        <thead><tr><th>카테고리</th><th>판정</th><th>정밀도</th><th></th></tr></thead>
+        <thead><tr><th>카테고리</th><th>판정</th><th>정밀도</th><th></th><th>더 찾기 박스</th></tr></thead>
         <tbody id="stats"></tbody>
       </table>
     </div>
@@ -138,7 +139,7 @@ function drawBoxes() {
   dets.forEach((d, i) => {
     const [x1, y1, x2, y2] = d.box;
     const el = document.createElement("div");
-    el.className = "box" + (d.extra ? " extra" : "");
+    el.className = "box" + (d.extra ? " extra" : "") + (d.unconfirmed ? " unconf" : "");
     el.id = "box" + i;
     // 좌표를 사진 크기에 대한 %로 바꿔서, 화면 크기가 달라져도 위치가 맞게 한다
     el.style.cssText = `left:${x1 / W * 100}%;top:${y1 / H * 100}%;width:${(x2 - x1) / W * 100}%;height:${(y2 - y1) / H * 100}%;--c:${DEST_COLOR[d.destination] || "#6e6e6e"}`;
@@ -160,7 +161,7 @@ function paintBox(i) {
   el.classList.remove("v-O", "v-P", "v-X", "v-U");
   if (v) el.classList.add("v-" + v);
   el.classList.toggle("selected", selected === i);
-  el.firstChild.textContent = `${i + 1} ${d.label_ko}${v ? " " + MARK[v] : ""}`;
+  el.firstChild.textContent = `${i + 1} ${d.label_ko}${d.unconfirmed ? " ?" : ""}${v ? " " + MARK[v] : ""}`;
 }
 
 function select(i) {
@@ -179,7 +180,7 @@ function renderDetail() {
     return;
   }
   const d = dets[selected], v = judged[keyOf(name, d.box)];
-  $("detail").textContent = `${selected + 1}번 ${d.label_ko} → ${d.destination} (점수 ${d.score.toFixed(2)})\n${d.reason}` + (v ? `\n판정함: ${VERDICT_KO[v]}` : "");
+  $("detail").textContent = `${selected + 1}번 ${d.label_ko} → ${d.destination} (점수 ${d.score.toFixed(2)})\n${d.reason}` + (d.unconfirmed ? "\n확인 필요: 두 번째 모델(OWLv2)은 이 위치에서 박스를 내지 않았어요. 이런 박스는 웹 사진 40장에서 맞는 비율이 낮았어요(옷 23%, 책 30%, 가방 46%)." : "") + (v ? `\n판정함: ${VERDICT_KO[v]}` : "");
   $("btns").hidden = false;
   document.querySelectorAll("#btns button").forEach((b) => { b.disabled = !!v; });  // 이미 판정했으면 버튼을 막는다
 }
@@ -201,19 +202,32 @@ async function judge(verdict) {
 }
 
 async function loadStats() {
-  const {stats, order} = await (await fetch("/api/stats")).json();
+  const {stats, order, extra_stats} = await (await fetch("/api/stats")).json();
+  const extra = extra_stats || {};  // 서버가 옛 코드이면 없다
   const body = $("stats");
   body.innerHTML = "";
-  if (!order.length) {
-    body.innerHTML = '<tr><td colspan="4" class="muted">아직 판정이 없어요</td></tr>';
+  // 안내 순서는 기본 박스 통계로 정하고, 더 찾기 박스만 판정된 카테고리는 뒤에 붙인다
+  const rows = order.concat(Object.keys(extra).filter((c) => !order.includes(c)));
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="5" class="muted">아직 판정이 없어요</td></tr>';
     return;
   }
-  order.forEach((c) => {
-    const s = stats[c], tr = document.createElement("tr");
+  rows.forEach((c) => {
+    const s = stats[c], e = extra[c], tr = document.createElement("tr");
+    const ex = e ? e.total + "건 · " + Math.round(e.precision * 100) + "%" + (e.enough ? "" : " (표본 부족)") : "";
+    if (!s) {  // 기본 박스 판정은 없고 더 찾기 박스만 판정한 카테고리
+      [catKo[c] || c, "-", "-", "", ex].forEach((t) => {
+        const td = document.createElement("td");
+        td.textContent = t;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+      return;
+    }
     // 서버가 옛 코드이면 photos, precision_by_photo가 없으므로 있을 때만 덧붙인다
     const cnt = s.total + "건" + (s.photos !== undefined ? " · 사진 " + s.photos + "장" : "") + (s.U ? " · 확인 불가 " + s.U : "");
     const pct = Math.round(s.precision * 100) + "%" + (s.precision_by_photo !== undefined ? " (사진별 " + Math.round(s.precision_by_photo * 100) + "%)" : "");
-    [catKo[c] || c, cnt, pct, s.enough ? "" : "표본 부족"].forEach((t) => {
+    [catKo[c] || c, cnt, pct, s.enough ? "" : "표본 부족", ex].forEach((t) => {
       const td = document.createElement("td");
       td.textContent = t;
       tr.appendChild(td);

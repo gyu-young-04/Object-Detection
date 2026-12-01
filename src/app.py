@@ -68,6 +68,9 @@ def results():
         with open(FINDMORE_PATH, encoding="utf-8") as f:
             for name, r in json.load(f).items():
                 if name in data:
+                    for d in data[name]["detections"]:  # OWLv2가 못 찾은 기본 박스에는 "unconfirmed": True (화면이 "확인 필요"로 표시한다)
+                        if d["box"] in r.get("unconfirmed", []):
+                            d["unconfirmed"] = True
                     data[name]["detections"] += r["detections"]
     return jsonify(data)
 
@@ -106,8 +109,12 @@ def feedback_add():
 @app.route("/api/stats")
 def stats():
     # 판정을 카테고리별로 세고, 정밀도가 높은 순서(안내 순서)와 함께 돌려준다
-    s = category_stats(load_feedback())
-    return jsonify({"stats": s, "order": rank_categories(s)})
+    # 기본 박스(source 없음)와 "더 찾기" 박스(source가 "owlv2")는 모델이 달라 정밀도가 다르므로 따로 센다.
+    # 안내 순서는 기본 박스의 통계로만 정한다. (extra_stats: 더 찾기 박스의 카테고리별 통계)
+    records = load_feedback()
+    s = category_stats([r for r in records if not r.get("source")])
+    extra = category_stats([r for r in records if r.get("source") == "owlv2"])
+    return jsonify({"stats": s, "order": rank_categories(s), "extra_stats": extra})
 
 
 # 터미널에서 이 파일을 직접 실행했을 때만 서버를 켠다
