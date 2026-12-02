@@ -1,0 +1,1305 @@
+{
+ "note": "웹 사진 40장, OWLv2 base 점수 0.20 기준에서 새로 생긴 박스 100건 채점. Claude 채점, 사용자 검수 전.",
+ "labels": [
+  {
+   "id": 1,
+   "photo": "pexels_20988472.jpeg",
+   "category": "bag",
+   "score": 0.234,
+   "box": [
+    843.9,
+    19.7,
+    1588.9,
+    451.1
+   ],
+   "v": "X"
+  },
+  {
+   "id": 2,
+   "photo": "web2.webp",
+   "category": "bag",
+   "score": 0.212,
+   "box": [
+    538.3,
+    618.9,
+    570.1,
+    657.3
+   ],
+   "v": "A"
+  },
+  {
+   "id": 3,
+   "photo": "web9.png",
+   "category": "bag",
+   "score": 0.202,
+   "box": [
+    139.3,
+    306.6,
+    205.9,
+    356.6
+   ],
+   "v": "X"
+  },
+  {
+   "id": 4,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.254,
+   "box": [
+    451.6,
+    -0.1,
+    549.9,
+    89.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 5,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.218,
+   "box": [
+    347.4,
+    0.4,
+    477.6,
+    96.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 6,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.215,
+   "box": [
+    1395.9,
+    0.4,
+    1534.5,
+    81.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 7,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.202,
+   "box": [
+    622.5,
+    0.5,
+    772.7,
+    95.0
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 8,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.215,
+   "box": [
+    15.2,
+    0.9,
+    152.1,
+    97.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 9,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.216,
+   "box": [
+    1464.4,
+    100.3,
+    1533.5,
+    368.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 10,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.264,
+   "box": [
+    396.5,
+    103.9,
+    610.0,
+    351.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 11,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.214,
+   "box": [
+    36.0,
+    109.3,
+    196.4,
+    180.4
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 12,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.2,
+   "box": [
+    795.9,
+    136.3,
+    928.6,
+    349.5
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 13,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.202,
+   "box": [
+    141.8,
+    421.1,
+    296.7,
+    592.2
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 14,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.212,
+   "box": [
+    2.0,
+    433.4,
+    186.8,
+    647.3
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 15,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.225,
+   "box": [
+    313.6,
+    754.8,
+    547.8,
+    895.3
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 16,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.225,
+   "box": [
+    324.8,
+    838.1,
+    576.5,
+    972.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 17,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.239,
+   "box": [
+    1360.0,
+    857.5,
+    1576.1,
+    967.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 18,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.225,
+   "box": [
+    1.6,
+    950.6,
+    134.8,
+    1036.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 19,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.235,
+   "box": [
+    470.7,
+    1004.6,
+    695.5,
+    1109.0
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 20,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.21,
+   "box": [
+    413.3,
+    1248.8,
+    655.0,
+    1375.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 21,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.22,
+   "box": [
+    1327.2,
+    1377.7,
+    1599.1,
+    1538.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 22,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.211,
+   "box": [
+    596.8,
+    1387.6,
+    978.9,
+    1523.0
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 23,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.241,
+   "box": [
+    0.1,
+    1488.1,
+    293.5,
+    1675.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 24,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.234,
+   "box": [
+    431.0,
+    1563.0,
+    623.2,
+    1733.2
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 25,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.257,
+   "box": [
+    354.2,
+    1614.1,
+    589.9,
+    1764.2
+   ],
+   "v": "A"
+  },
+  {
+   "id": 26,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.23,
+   "box": [
+    601.6,
+    1639.7,
+    994.0,
+    1770.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 27,
+   "photo": "pexels_3747507.jpeg",
+   "category": "book",
+   "score": 0.209,
+   "box": [
+    577.4,
+    2028.5,
+    1063.6,
+    2141.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 28,
+   "photo": "pexels_5905436.jpeg",
+   "category": "book",
+   "score": 0.275,
+   "box": [
+    371.4,
+    98.9,
+    928.0,
+    249.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 29,
+   "photo": "pexels_7034092.jpeg",
+   "category": "book",
+   "score": 0.217,
+   "box": [
+    1477.4,
+    1308.4,
+    1596.4,
+    1410.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 30,
+   "photo": "pexels_8012235.jpeg",
+   "category": "book",
+   "score": 0.233,
+   "box": [
+    452.8,
+    1286.2,
+    651.5,
+    1325.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 31,
+   "photo": "pexels_8012235.jpeg",
+   "category": "book",
+   "score": 0.203,
+   "box": [
+    1173.1,
+    1623.5,
+    1204.1,
+    1676.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 32,
+   "photo": "pexels_8012235.jpeg",
+   "category": "book",
+   "score": 0.277,
+   "box": [
+    1151.6,
+    1714.6,
+    1232.4,
+    1777.4
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 33,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.231,
+   "box": [
+    86.4,
+    4.2,
+    174.6,
+    99.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 34,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.219,
+   "box": [
+    96.8,
+    68.8,
+    194.6,
+    153.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 35,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.223,
+   "box": [
+    166.3,
+    87.0,
+    250.8,
+    175.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 36,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.24,
+   "box": [
+    245.2,
+    136.4,
+    353.0,
+    226.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 37,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.225,
+   "box": [
+    186.8,
+    146.5,
+    325.7,
+    250.3
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 38,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.227,
+   "box": [
+    120.2,
+    149.4,
+    257.1,
+    244.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 39,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.213,
+   "box": [
+    75.8,
+    272.7,
+    95.5,
+    505.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 40,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.261,
+   "box": [
+    90.2,
+    273.7,
+    122.7,
+    512.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 41,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.241,
+   "box": [
+    125.8,
+    293.0,
+    170.9,
+    523.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 42,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.207,
+   "box": [
+    155.7,
+    305.5,
+    192.8,
+    520.2
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 43,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.219,
+   "box": [
+    179.5,
+    324.1,
+    247.0,
+    551.4
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 44,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.236,
+   "box": [
+    246.8,
+    353.5,
+    283.0,
+    575.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 45,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.236,
+   "box": [
+    278.1,
+    360.9,
+    307.0,
+    587.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 46,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.206,
+   "box": [
+    1512.5,
+    664.0,
+    1598.5,
+    786.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 47,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.209,
+   "box": [
+    215.7,
+    681.1,
+    263.9,
+    883.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 48,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.245,
+   "box": [
+    1451.0,
+    813.5,
+    1601.2,
+    850.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 49,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.215,
+   "box": [
+    120.6,
+    966.5,
+    317.4,
+    1187.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 50,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.2,
+   "box": [
+    851.7,
+    1101.9,
+    927.1,
+    1175.6
+   ],
+   "v": "X"
+  },
+  {
+   "id": 51,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.206,
+   "box": [
+    1149.6,
+    1226.9,
+    1411.0,
+    1320.9
+   ],
+   "v": "A"
+  },
+  {
+   "id": 52,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.245,
+   "box": [
+    1.0,
+    1380.6,
+    111.9,
+    1590.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 53,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.212,
+   "box": [
+    1498.3,
+    1563.9,
+    1599.7,
+    1626.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 54,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.217,
+   "box": [
+    1459.7,
+    1650.6,
+    1615.1,
+    1728.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 55,
+   "photo": "pexels_8782144.jpeg",
+   "category": "book",
+   "score": 0.24,
+   "box": [
+    57.3,
+    1730.6,
+    256.2,
+    1868.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 56,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.204,
+   "box": [
+    1205.3,
+    218.8,
+    1373.6,
+    421.5
+   ],
+   "v": "X"
+  },
+  {
+   "id": 57,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.232,
+   "box": [
+    1427.2,
+    270.9,
+    1449.3,
+    366.6
+   ],
+   "v": "A"
+  },
+  {
+   "id": 58,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.24,
+   "box": [
+    1410.8,
+    275.5,
+    1433.1,
+    370.8
+   ],
+   "v": "A"
+  },
+  {
+   "id": 59,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.266,
+   "box": [
+    1232.8,
+    395.9,
+    1309.6,
+    446.4
+   ],
+   "v": "A"
+  },
+  {
+   "id": 60,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.241,
+   "box": [
+    1419.6,
+    443.8,
+    1435.7,
+    530.5
+   ],
+   "v": "A"
+  },
+  {
+   "id": 61,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.247,
+   "box": [
+    1439.8,
+    470.3,
+    1496.7,
+    578.6
+   ],
+   "v": "A"
+  },
+  {
+   "id": 62,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.202,
+   "box": [
+    1405.1,
+    529.9,
+    1455.3,
+    659.1
+   ],
+   "v": "A"
+  },
+  {
+   "id": 63,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.203,
+   "box": [
+    131.4,
+    537.3,
+    289.4,
+    572.1
+   ],
+   "v": "A"
+  },
+  {
+   "id": 64,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.218,
+   "box": [
+    84.1,
+    547.9,
+    302.2,
+    629.3
+   ],
+   "v": "A"
+  },
+  {
+   "id": 65,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.234,
+   "box": [
+    1525.4,
+    624.5,
+    1577.6,
+    763.2
+   ],
+   "v": "X"
+  },
+  {
+   "id": 66,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.274,
+   "box": [
+    1269.9,
+    631.4,
+    1406.3,
+    722.1
+   ],
+   "v": "X"
+  },
+  {
+   "id": 67,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.243,
+   "box": [
+    1290.5,
+    702.8,
+    1390.9,
+    778.6
+   ],
+   "v": "X"
+  },
+  {
+   "id": 68,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.212,
+   "box": [
+    1378.7,
+    711.3,
+    1512.3,
+    871.2
+   ],
+   "v": "X"
+  },
+  {
+   "id": 69,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.2,
+   "box": [
+    1251.7,
+    737.1,
+    1293.8,
+    778.7
+   ],
+   "v": "X"
+  },
+  {
+   "id": 70,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.273,
+   "box": [
+    1139.6,
+    758.9,
+    1258.3,
+    818.6
+   ],
+   "v": "X"
+  },
+  {
+   "id": 71,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.252,
+   "box": [
+    1119.3,
+    804.8,
+    1159.3,
+    891.5
+   ],
+   "v": "A"
+  },
+  {
+   "id": 72,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.256,
+   "box": [
+    1156.1,
+    819.9,
+    1272.0,
+    924.4
+   ],
+   "v": "X"
+  },
+  {
+   "id": 73,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.23,
+   "box": [
+    1187.3,
+    852.1,
+    1337.4,
+    961.7
+   ],
+   "v": "X"
+  },
+  {
+   "id": 74,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.298,
+   "box": [
+    1385.2,
+    859.6,
+    1565.5,
+    1065.2
+   ],
+   "v": "A"
+  },
+  {
+   "id": 75,
+   "photo": "unsplash_6jA6eVsRJ6Q.jpg",
+   "category": "book",
+   "score": 0.205,
+   "box": [
+    1103.0,
+    956.7,
+    1132.2,
+    1064.2
+   ],
+   "v": "A"
+  },
+  {
+   "id": 76,
+   "photo": "web1.webp",
+   "category": "book",
+   "score": 0.266,
+   "box": [
+    80.8,
+    452.5,
+    124.4,
+    597.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 77,
+   "photo": "web1.webp",
+   "category": "book",
+   "score": 0.252,
+   "box": [
+    99.8,
+    467.4,
+    140.8,
+    586.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 78,
+   "photo": "web1.webp",
+   "category": "book",
+   "score": 0.22,
+   "box": [
+    130.1,
+    471.5,
+    173.9,
+    560.3
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 79,
+   "photo": "web1.webp",
+   "category": "book",
+   "score": 0.22,
+   "box": [
+    48.5,
+    495.2,
+    77.0,
+    613.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 80,
+   "photo": "web1.webp",
+   "category": "book",
+   "score": 0.231,
+   "box": [
+    35.4,
+    496.1,
+    65.7,
+    617.5
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 81,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.271,
+   "box": [
+    550.9,
+    511.3,
+    613.8,
+    530.9
+   ],
+   "v": "A"
+  },
+  {
+   "id": 82,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.22,
+   "box": [
+    496.9,
+    519.7,
+    519.6,
+    536.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 83,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.241,
+   "box": [
+    551.4,
+    523.8,
+    625.3,
+    540.2
+   ],
+   "v": "A"
+  },
+  {
+   "id": 84,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.276,
+   "box": [
+    489.7,
+    532.6,
+    524.1,
+    554.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 85,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.229,
+   "box": [
+    119.8,
+    533.8,
+    198.3,
+    572.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 86,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.242,
+   "box": [
+    120.4,
+    546.6,
+    201.0,
+    591.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 87,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.257,
+   "box": [
+    495.5,
+    556.2,
+    531.5,
+    569.5
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 88,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.202,
+   "box": [
+    481.5,
+    577.2,
+    535.7,
+    605.3
+   ],
+   "v": "X"
+  },
+  {
+   "id": 89,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.219,
+   "box": [
+    479.5,
+    608.9,
+    527.2,
+    630.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 90,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.288,
+   "box": [
+    476.7,
+    642.6,
+    550.5,
+    665.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 91,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.206,
+   "box": [
+    486.9,
+    657.6,
+    558.9,
+    670.9
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 92,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.214,
+   "box": [
+    491.6,
+    672.1,
+    554.0,
+    691.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 93,
+   "photo": "web2.webp",
+   "category": "book",
+   "score": 0.242,
+   "box": [
+    501.8,
+    693.8,
+    560.9,
+    712.1
+   ],
+   "v": "A"
+  },
+  {
+   "id": 94,
+   "photo": "web6.webp",
+   "category": "book",
+   "score": 0.215,
+   "box": [
+    45.9,
+    266.3,
+    73.1,
+    285.1
+   ],
+   "v": "X"
+  },
+  {
+   "id": 95,
+   "photo": "web9.png",
+   "category": "book",
+   "score": 0.2,
+   "box": [
+    115.7,
+    136.5,
+    129.6,
+    171.7
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 96,
+   "photo": "web9.png",
+   "category": "book",
+   "score": 0.275,
+   "box": [
+    0.1,
+    198.3,
+    22.2,
+    247.6
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 97,
+   "photo": "web9.png",
+   "category": "book",
+   "score": 0.245,
+   "box": [
+    102.2,
+    234.6,
+    129.8,
+    264.8
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 98,
+   "photo": "web9.png",
+   "category": "book",
+   "score": 0.299,
+   "box": [
+    9.7,
+    252.2,
+    44.6,
+    301.1
+   ],
+   "v": "OP"
+  },
+  {
+   "id": 99,
+   "photo": "no1.jpg",
+   "category": "clothes",
+   "score": 0.239,
+   "box": [
+    382.2,
+    740.9,
+    516.9,
+    909.9
+   ],
+   "v": "X"
+  },
+  {
+   "id": 100,
+   "photo": "web6.webp",
+   "category": "clothes",
+   "score": 0.245,
+   "box": [
+    608.7,
+    85.0,
+    670.9,
+    227.1
+   ],
+   "v": "OP"
+  }
+ ]
+}

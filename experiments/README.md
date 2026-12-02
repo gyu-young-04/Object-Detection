@@ -80,3 +80,4 @@
 - 다른 모델 계열: `run_other_models.py`(OmDet-Turbo는 사진당 2.6초지만 정밀도 낮음, MM-Grounding-DINO는 이 환경에서 박스가 깨져 `--force` 없이는 실행하지 않음), OWLv2 large는 `run_owlv2.py large`(입력 1008, 사진당 약 42초)
 - OWLv2 선택 양자화: `quantize_owl_sel.py`, `quantize_sel_eval.py`. 머리를 fp32로 두어도 점수 쪼그라듦은 그대로, 점수 기준을 낮추면 fp32와 비슷(검증 전). 표 `docs/eval/owlv2_int8_selective_results.txt`
 - 비교 화면: `python src\app.py` 후 `http://localhost:5000/compare` (읽기 전용, 판정 도구와 별개)
+- 웹 40장에서 OWLv2 large와 OmDet-Turbo 확인: `web_models_analysis.py`(새 박스를 모음 이미지로 만들고 채점 후 표 출력), `web_models_save.py`, `web_models_save2.py`(새 박스 376건 채점 저장). 점수 기준을 맞추면 large와 base는 비슷(책 82% 대 80%), OmDet-Turbo가 가장 낮다. 표 `docs/eval/web_models_results.txt`, 채점 `docs/eval/precision_labels_web_models*.json`
